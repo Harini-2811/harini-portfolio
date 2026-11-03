@@ -40,16 +40,6 @@ export default function About() {
                 {profile.about.body}
               </p>
             </Reveal>
-
-            <Reveal delay={0.15}>
-              <ul className="mt-7 flex flex-wrap gap-2" aria-label="Focus areas">
-                {profile.about.tags.map((t) => (
-                  <li key={t} className="chip text-accent-secondary">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
           </div>
         </div>
 

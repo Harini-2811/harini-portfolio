@@ -6,19 +6,13 @@
   "roles": [
     "AI-Integrated Full Stack Builder",
     "Open Source Contributor",
-    "Hackathon Finalist",
+    "ORION AI Innovation Challenge Winner",
     "Problem Solver"
   ],
   "quote": "You can't add days to your life, but you can add life to your days, and I intend to make every day count.",
   "about": {
     "lead": "I turn curiosity into code, and code into impact.",
-    "body": "I'm Harini V, a second-year Computer Science Engineering student with a relentless drive to build AI-integrated full stack applications that solve real problems. From shipping contributions to open-source projects across a 43,000+ participant community, to engineering machine learning systems for sustainability, and competing among the top teams in national hackathons, I learn fastest by building. I pair analytical depth, shown by 300+ solved LeetCode problems and active contest participation, with a collaborative spirit and clear communication. I believe growth is built daily, and my philosophy is simple: make every day count.",
-    "tags": [
-      "AI + Full Stack",
-      "Open Source",
-      "Hackathon Finalist",
-      "Problem Solver"
-    ]
+    "body": "I'm Harini V, a second-year Computer Science Engineering student with a relentless drive to build AI-integrated full stack applications that solve real problems. From shipping contributions to open-source projects across a 43,000+ participant community, to engineering machine learning systems for sustainability, and competing among the top teams in national hackathons, I learn fastest by building. I pair analytical depth, shown by 300+ solved LeetCode problems and active contest participation, with a collaborative spirit and clear communication. I believe growth is built daily, and my philosophy is simple: make every day count."
   },
   "aboutStats": [
      {
@@ -27,9 +21,9 @@
       "label": "GSSoC 2026 rank, top 2%"
     },
     {
-      "value": 2,
-      "suffix": "X",
-      "label": "Hackathon Finalist"
+      "value": 1,
+      "suffix": "st Prize",
+      "label": "Hackathon Winner, ORION AI"
     },
     {
       "value": 300,

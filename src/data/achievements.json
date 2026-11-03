@@ -1,5 +1,23 @@
 [
   {
+    "id": "orion-ai",
+    "title": "ORION AI Innovation Challenge 2026",
+    "icon": "trophy",
+    "accent": "tertiary",
+    "stat": {
+      "value": 1,
+      "suffix": "st"
+    },
+    "text": "1st Prize Winner in the Artificial Intelligence & Data Science domain. Out of 200 teams, 50 advanced to the finals held at IIT Madras Research Park, Chennai, where our team took the top spot.",
+    "proof": [
+      {
+        "type": "image",
+        "src": "/images/proofs/orion-ai-winner.jpg",
+        "caption": "OAI Innovation Awards 2026: 1st Prize, AI & Data Science, IIT Madras Research Park"
+      }
+    ]
+  },
+  {
     "id": "gssoc",
     "title": "GSSoC 2026",
     "icon": "rocket",
