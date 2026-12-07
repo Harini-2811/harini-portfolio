@@ -23,7 +23,7 @@ function Portrait() {
         <div aria-hidden="true" className="pointer-events-none absolute -inset-[3px] rounded-full border border-ink-600" />
         <img
           src="/images/harini.webp"
-          alt="Portrait of Harini V wearing her Easwari Engineering College lanyard"
+          alt="Portrait of Harini V in a black blazer"
           width="640"
           height="640"
           fetchpriority="high"
