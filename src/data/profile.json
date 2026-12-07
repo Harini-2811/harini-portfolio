@@ -12,7 +12,7 @@
   "quote": "You can't add days to your life, but you can add life to your days, and I intend to make every day count.",
   "about": {
     "lead": "I turn curiosity into code, and code into impact.",
-    "body": "I'm Harini V, a second-year Computer Science Engineering student with a relentless drive to build AI-integrated full stack applications that solve real problems. From shipping contributions to open-source projects across a 43,000+ participant community, to engineering machine learning systems for sustainability, and competing among the top teams in national hackathons, I learn fastest by building. I pair analytical depth, shown by 300+ solved LeetCode problems and active contest participation, with a collaborative spirit and clear communication. I believe growth is built daily, and my philosophy is simple: make every day count."
+    "body": "I'm Harini V, a second-year Computer Science Engineering student with a relentless drive to build AI-integrated full stack applications that solve real problems. From shipping contributions to open-source projects across a 43,000+ participant community, to engineering machine learning systems for sustainability, and competing among the top teams in national hackathons, I learn fastest by building. I pair analytical depth, shown by 400+ solved LeetCode problems and active contest participation, with a collaborative spirit and clear communication. I believe growth is built daily, and my philosophy is simple: make every day count."
   },
   "aboutStats": [
      {
@@ -26,7 +26,7 @@
       "label": "Hackathon Winner, ORION AI"
     },
     {
-      "value": 300,
+      "value": 400,
       "suffix": "+",
       "label": "LeetCode problems solved"
     },
@@ -57,7 +57,7 @@
       "contact": "I'd love to hear from you! 💌",
       "linkedin": "Let's connect on LinkedIn!",
       "github": "Peek at my code on GitHub 💻",
-      "leetcode": "300+ problems and counting!",
+      "leetcode": "400+ problems and counting!",
       "email": "My inbox is always open ✉️",
       "avatar": "Hehe, that tickles! 😄"
     }

@@ -100,10 +100,10 @@
     "icon": "code",
     "accent": "secondary",
     "stat": {
-      "value": 300,
+      "value": 400,
       "suffix": "+"
     },
-    "text": "300+ problems solved with active participation in weekly contests.",
+    "text": "400+ problems solved with active participation in weekly contests.",
     "proof": [
       {
         "type": "link",
