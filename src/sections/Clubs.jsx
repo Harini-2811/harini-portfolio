@@ -18,15 +18,15 @@ export default function Clubs() {
               viewport={{ once: true, margin: '-60px 0px' }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <article className="glass card-hover relative overflow-hidden rounded-3xl p-7 sm:p-9">
+              <article className="glass card-hover relative overflow-hidden rounded-3xl p-6 sm:p-9">
 
                 <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-5">
-                    <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-ink-600 bg-ink-800 text-accent-primary">
-                      <Users className="h-8 w-8" aria-hidden="true" />
+                  <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl sm:h-16 sm:w-16 border border-ink-600 bg-ink-800 text-accent-primary">
+                      <Users className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
                     </span>
-                    <div>
-                      <h3 className="font-mono text-2xl font-semibold tracking-wider sm:text-3xl">{club.name}</h3>
+                    <div className="min-w-0">
+                      <h3 className="break-words font-mono text-xl font-semibold tracking-wide sm:text-3xl sm:tracking-wider">{club.name}</h3>
                       <p className="mt-1 text-slate-400">{club.status}</p>
                     </div>
                   </div>

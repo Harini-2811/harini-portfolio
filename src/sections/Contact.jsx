@@ -82,7 +82,7 @@ export default function Contact() {
       <div className="container-page">
         <SectionHeading title="Let's connect" />
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <Reveal>
             <p className="max-w-md text-lg leading-relaxed text-slate-300">{profile.contactStatement}</p>
             <ul className="mt-8 space-y-3">
@@ -94,12 +94,12 @@ export default function Contact() {
                     rel="noreferrer"
                     className="glass group flex items-center gap-4 rounded-2xl p-4 transition hover:border-accent-primary/50"
                   >
-                    <span className="grid h-11 w-11 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-primary transition group-hover:scale-110">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-primary transition group-hover:scale-110">
                       <BrandIcon id={s.id} />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm text-slate-400">{s.label}</span>
-                      <span className="block truncate font-medium text-white">{s.handle}</span>
+                      <span className="block font-medium text-white [overflow-wrap:anywhere]">{s.handle}</span>
                     </span>
                   </a>
                 </li>
