@@ -23,10 +23,10 @@
     "icon": "rocket",
     "accent": "primary",
     "stat": {
-      "value": 487,
+      "value": 536,
       "prefix": "#"
     },
-    "text": "Open Source Contributor, Rank 487 (Top 2%) among 43,000+ participants. Actively contributed to full stack projects.",
+    "text": "Open Source Contributor, Rank 536 (Top 2%) among 43,000+ participants. Actively contributed to full stack projects.",
     "proof": [
       {
         "type": "image",
@@ -36,7 +36,7 @@
       {
         "type": "image",
         "src": "/images/proofs/gssoc-profile.webp",
-        "caption": "GSSoC 2026 profile: global rank #487, top 2%"
+        "caption": "GSSoC 2026 profile: global rank #536, top 2%"
       }
     ]
   },
