@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
-  Theme: a deep ocean-blue page, lighter blue cards with a bright top
+  Theme: a near-black page, dark blue-black cards with a bright top
   edge, and one clear sky-blue accent for actions.
 */
 
@@ -47,7 +47,7 @@
   .glass {
     @apply relative isolate border;
     border-color: rgba(108, 203, 255, 0.36);
-    background: linear-gradient(160deg, rgba(15, 74, 119, 0.92) 0%, rgba(6, 32, 52, 0.94) 100%);
+    background: linear-gradient(160deg, rgba(10, 39, 60, 0.92) 0%, rgba(4, 14, 22, 0.95) 100%);
     box-shadow: inset 0 1px 0 rgba(181, 227, 255, 0.4), 0 0 30px -10px rgba(108, 203, 255, 0.35), 0 18px 40px -22px rgba(5, 14, 20, 0.85);
   }
 
@@ -172,4 +172,4 @@
 }
 
 /* Base colour under the fixed gradient layer (also shows behind the loader) */
-body { background: #030C14; }
+body { background: #020609; }

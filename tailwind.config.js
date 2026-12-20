@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Ocean palette: 5C7A8C, 0E3F61, 051926, 050E14.
+        // Near-black surfaces with an ocean-blue tint.
         // Other values are tints and blends of those, for text and surface steps.
         ink: {
-          950: '#051926', // deepest surfaces: inputs, nav, text on light buttons
-          900: '#08293F', // buttons, menus
-          800: '#0B3450', // raised surfaces, chips
-          700: '#1D4C6B', // hairlines
-          600: '#345F7B', // strong borders, inactive bars
+          950: '#03090F', // deepest surfaces: inputs, nav, text on light buttons
+          900: '#071621', // buttons, menus
+          800: '#0B2231', // raised surfaces, chips
+          700: '#1A3C51', // hairlines
+          600: '#2F566E', // strong borders, inactive bars
         },
         accent: {
           primary: '#6CCBFF', // links, buttons, active states
