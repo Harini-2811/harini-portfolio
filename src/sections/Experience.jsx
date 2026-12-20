@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Calendar, FileCheck2 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import ProofViewer from '../components/ProofViewer.jsx';
@@ -37,12 +37,21 @@ function CertificateLink({ cert, onOpen }) {
   );
 }
 
+// Sparkles around the tip of the timeline: one main star and two faint companions
+const SPARKS = [
+  { x: 0, y: 0, size: 16, delay: 0 },
+  { x: -10, y: -20, size: 7, delay: -0.8 },
+  { x: 9, y: -36, size: 5, delay: -1.5 },
+];
+
 export default function Experience() {
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
   const listRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 80%', 'end 55%'] });
   const line = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  const tipTop = useTransform(line, (v) => `${Math.min(Math.max(v, 0), 1) * 100}%`);
+  const tipOpacity = useTransform(line, [0.01, 0.06, 0.94, 0.995], [0, 1, 1, 0]);
 
   return (
     <section id="experience" className="section-pad relative">
@@ -57,6 +66,25 @@ export default function Experience() {
             className="absolute bottom-0 left-[11px] top-0 w-[2px] origin-top bg-accent-primary md:left-1/2 md:-translate-x-1/2"
             style={{ scaleY: line }}
           />
+          {/* sparkle riding the tip of the line as you scroll */}
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[12px] z-20 md:left-1/2"
+            style={{ top: tipTop, opacity: tipOpacity }}
+          >
+            <span className="absolute -left-px bottom-0 h-20 w-[2px] bg-gradient-to-t from-white to-transparent" />
+            <span className="absolute -left-4 -top-4 h-8 w-8 rounded-full bg-[radial-gradient(closest-side,rgba(186,219,238,0.55),transparent)]" />
+            {SPARKS.map((s) => (
+              <svg
+                key={s.delay}
+                viewBox="0 0 24 24"
+                className="line-sparkle absolute fill-white"
+                style={{ left: s.x - s.size / 2, top: s.y - s.size / 2, width: s.size, height: s.size, animationDelay: `${s.delay}s` }}
+              >
+                <path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z" />
+              </svg>
+            ))}
+          </motion.div>
 
           <ol className="space-y-12">
             {experience.map((item, i) => (

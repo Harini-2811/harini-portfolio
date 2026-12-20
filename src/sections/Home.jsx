@@ -20,7 +20,12 @@ function Portrait() {
       <div className="relative aspect-square">
         {/* slow dashed orbit: the one moving element around the photo */}
         <div aria-hidden="true" className="pointer-events-none absolute -inset-4 animate-ring rounded-full border border-dashed border-accent-primary/45 sm:-inset-5" />
-        <div aria-hidden="true" className="pointer-events-none absolute -inset-[3px] rounded-full border border-ink-600" />
+        {/* light circling the photo edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-[4px] animate-ring rounded-full shadow-[0_0_60px_-4px_rgba(140,196,230,0.5)]"
+          style={{ background: 'conic-gradient(#345F7B 0%, #345F7B 50%, #8CC4E6 85%, #FFFFFF 98%, #345F7B 100%)' }}
+        />
         <img
           src="/images/harini.webp"
           alt="Portrait of Harini V in a black blazer"
@@ -65,7 +70,7 @@ export default function Home() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
           {/* text column */}
           <div className="order-2 lg:order-1">
-            <motion.h1 {...item(0.15)} className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+            <motion.h1 {...item(0.15)} className="title-tint text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
               Hi, I'm {profile.name}
             </motion.h1>
             <motion.p

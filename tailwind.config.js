@@ -4,18 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Black + deep navy. Flat colours only: no gradients anywhere.
+        // Ocean palette: 5C7A8C, 0E3F61, 051926, 050E14.
+        // Other values are tints and blends of those, for text and surface steps.
         ink: {
-          950: '#04060B', // page background: true black with a hint of navy
-          900: '#0A1222', // cards / surfaces: deep navy
-          800: '#0F1A30', // raised surfaces, inputs, menus
-          700: '#16243F', // hairlines on navy
-          600: '#22355A', // strong borders, inactive bars
+          950: '#051926', // deepest surfaces: inputs, nav, text on light buttons
+          900: '#08293F', // buttons, menus
+          800: '#0B3450', // raised surfaces, chips
+          700: '#1D4C6B', // hairlines
+          600: '#345F7B', // strong borders, inactive bars
         },
         accent: {
-          primary: '#7FA6F0', // steel blue: links, buttons, active states
-          secondary: '#A9C3F2', // pale blue: secondary labels (readable on navy)
-          tertiary: '#6E93DA', // muted blue: rare tertiary marks
+          primary: '#8CC4E6', // links, buttons, active states
+          secondary: '#BADBEE', // secondary labels
+          tertiary: '#A3CCE4', // rare tertiary marks
+        },
+        slate: {
+          100: '#E9F2F7',
+          200: '#DAE7EF',
+          300: '#D0E0E9',
+          400: '#BFD2DD',
+          500: '#7F9BAB',
         },
       },
       fontFamily: {

@@ -17,7 +17,7 @@ const CATEGORY_ICON = { 'AI/ML': BrainCircuit, 'Full Stack': Layers, Web: Globe,
 
 function Thumbnail({ project, className = '' }) {
   if (project.thumbnail) {
-    return <img src={project.thumbnail} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" className={`h-full w-full object-cover ${className}`} />;
+    return <img src={project.thumbnail} alt={project.thumbnailAlt ?? `Screenshot of ${project.title}`} loading="lazy" decoding="async" className={`h-full w-full object-cover ${className}`} />;
   }
   const C = CATEGORY_ICON[project.category] ?? Sparkles;
   return (

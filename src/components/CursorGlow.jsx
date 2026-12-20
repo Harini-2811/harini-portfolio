@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
-/** Soft glow that follows the mouse. Disabled on touch devices and with reduced motion. */
+/** Soft glow that follows the mouse, and lights up the card under it. Disabled on touch devices and with reduced motion. */
 export default function CursorGlow() {
   const reduce = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
@@ -19,6 +19,12 @@ export default function CursorGlow() {
     const move = (e) => {
       x.set(e.clientX - 260);
       y.set(e.clientY - 260);
+      const card = e.target.closest?.('.glass');
+      if (card) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }
     };
     window.addEventListener('pointermove', move, { passive: true });
     return () => window.removeEventListener('pointermove', move);
@@ -32,7 +38,7 @@ export default function CursorGlow() {
       style={{
         x: sx,
         y: sy,
-        background: 'radial-gradient(circle, rgba(40,70,140,0.14) 0%, rgba(20,40,90,0.06) 40%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(140,196,230,0.11) 0%, rgba(140,196,230,0.04) 40%, transparent 70%)',
       }}
     />
   );

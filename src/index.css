@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 /*
-  Theme: a quiet black-to-navy gradient page, navy cards with a faint
-  top-to-bottom shade, and one flat steel-blue accent for actions.
+  Theme: a deep ocean-blue page, lighter blue cards with a bright top
+  edge, and one clear sky-blue accent for actions.
 */
 
 @layer base {
@@ -22,9 +22,9 @@
   }
   h1, h2, h3 { @apply font-display text-white; }
   section[id] { scroll-margin-top: 72px; }
-  ::selection { background: rgba(127, 166, 240, 0.35); color: #fff; }
+  ::selection { background: rgba(92, 122, 140, 0.7); color: #fff; }
   :focus-visible {
-    outline: 2px solid #7FA6F0;
+    outline: 2px solid #8CC4E6;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -42,10 +42,25 @@
   .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .section-pad { @apply py-24 sm:py-28; }
 
-  /* Navy surface used by every card */
+  /* Blue surface used by every card */
   .glass {
-    @apply border border-ink-700 backdrop-blur-md;
-    background: linear-gradient(160deg, rgba(15, 26, 50, 0.92) 0%, rgba(7, 12, 24, 0.92) 100%);
+    @apply relative isolate border;
+    border-color: rgba(140, 196, 230, 0.24);
+    background: linear-gradient(160deg, rgba(14, 63, 97, 0.92) 0%, rgba(6, 32, 49, 0.94) 100%);
+    box-shadow: inset 0 1px 0 rgba(186, 219, 238, 0.2), 0 18px 40px -22px rgba(5, 14, 20, 0.85);
+  }
+
+  /* Spotlight that follows the mouse (position set in CursorGlow) */
+  .glass::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(140, 196, 230, 0.2), transparent 70%);
+  }
+  @media (hover: hover) {
+    .glass:hover::before { opacity: 1; }
+    .glass:hover { box-shadow: inset 0 1px 0 rgba(186, 219, 238, 0.35), 0 0 36px -8px rgba(140, 196, 230, 0.4); }
   }
 
   /* Buttons with a light sweep on hover */
@@ -59,7 +74,9 @@
   }
   .btn:hover::after { animation: shine 0.8s ease; }
   .btn-primary {
-    @apply bg-accent-primary text-ink-950 hover:-translate-y-0.5 hover:bg-accent-secondary;
+    @apply text-ink-950 hover:-translate-y-0.5 hover:brightness-110;
+    background: linear-gradient(135deg, #C9E4F3 0%, #8CC4E6 100%);
+    box-shadow: 0 8px 24px -10px rgba(140, 196, 230, 0.7);
   }
   .btn-ghost {
     @apply border border-ink-600 bg-ink-900 text-slate-100 hover:-translate-y-0.5 hover:border-accent-primary/60 hover:text-white;
@@ -69,13 +86,45 @@
     @apply inline-flex items-center gap-1.5 rounded-full border border-ink-600 bg-ink-800 px-3 py-1 text-xs font-medium text-slate-200;
   }
 
+  /* Main name: white running into sky blue */
+  .title-tint {
+    background: linear-gradient(100deg, #FFFFFF 35%, #A9D6F0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   .card-hover {
-    @apply transition duration-300 hover:-translate-y-1 hover:border-accent-primary/40;
+    @apply transition duration-300 hover:-translate-y-1 hover:border-accent-primary/60;
   }
 
   .field {
     @apply w-full rounded-xl border border-ink-600 bg-ink-950 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-accent-primary/70 focus:outline-none focus:ring-2 focus:ring-accent-primary/20;
   }
+}
+
+/* Underwater light: soft beams swaying from the surface */
+.light-ray {
+  position: absolute;
+  top: -12vh;
+  height: 115vh;
+  transform-origin: top center;
+  transform: rotate(var(--lean));
+  background: linear-gradient(90deg, transparent, rgba(186, 219, 238, var(--ray)) 50%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  animation: ray-sway ease-in-out infinite;
+}
+@keyframes ray-sway {
+  0%, 100% { transform: rotate(calc(var(--lean) - 2.5deg)); opacity: 0.45; }
+  50% { transform: rotate(calc(var(--lean) + 2.5deg)); opacity: 1; }
+}
+
+/* Twinkle for the Experience timeline sparkle */
+.line-sparkle { animation: twinkle 2.2s ease-in-out infinite; }
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.5; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
 }
 
 @keyframes shine {
@@ -84,4 +133,4 @@
 }
 
 /* Base colour under the fixed gradient layer (also shows behind the loader) */
-body { background: #03050A; }
+body { background: #051926; }
