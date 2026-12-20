@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { Download, Send, Sparkles } from 'lucide-react';
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { FileText, Send, Sparkles } from 'lucide-react';
 import { BrandIcon } from '../components/Icons.jsx';
 import useTyping from '../hooks/useTyping.js';
 import { scrollToSection, useSite } from '../context/SiteContext.jsx';
@@ -13,32 +13,96 @@ const item = (delay) => ({
   transition: { duration: 0.7, delay, ease },
 });
 
+const TILT = 11; // max degrees the photo card leans
+
+/** Photo card that leans toward the mouse, with its layers at different depths. */
 function Portrait() {
   const { startTour } = useSite();
+  const reduce = useReducedMotion();
+  // Mouse position over the card, from -0.5 to 0.5 on each axis
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const spring = { stiffness: 130, damping: 18, mass: 0.6 };
+  const x = useSpring(px, spring);
+  const y = useSpring(py, spring);
+  const rotateX = useTransform(y, (v) => -v * 2 * TILT);
+  const rotateY = useTransform(x, (v) => v * 2 * TILT);
+  // The outlines sit behind the photo, so they slide the opposite way
+  const nearX = useTransform(x, (v) => v * -18);
+  const nearY = useTransform(y, (v) => v * -18);
+  const farX = useTransform(x, (v) => v * -36);
+  const farY = useTransform(y, (v) => v * -36);
+  const glareX = useTransform(x, (v) => `${50 + v * 100}%`);
+  const glareY = useTransform(y, (v) => `${50 + v * 100}%`);
+  const glare = useMotionTemplate`radial-gradient(circle at ${glareX} ${glareY}, rgba(255,255,255,0.22), transparent 55%)`;
+
+  const onMove = (e) => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => {
+    px.set(0);
+    py.set(0);
+  };
+
   return (
-    <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[340px] lg:max-w-[380px]">
-      <div className="relative aspect-square">
-        {/* slow dashed orbit: the one moving element around the photo */}
-        <div aria-hidden="true" className="pointer-events-none absolute -inset-4 animate-ring rounded-full border border-dashed border-accent-primary/45 sm:-inset-5" />
-        {/* light circling the photo edge */}
+    <div className="relative mx-auto w-full max-w-[270px] sm:max-w-[330px] lg:max-w-[350px]">
+      <div className="group relative aspect-[4/5]" style={{ perspective: 900 }} onPointerMove={onMove} onPointerLeave={onLeave}>
+        {/* soft light behind the photo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-[4px] animate-ring rounded-full shadow-[0_0_60px_-4px_rgba(140,196,230,0.5)]"
-          style={{ background: 'conic-gradient(#345F7B 0%, #345F7B 50%, #8CC4E6 85%, #FFFFFF 98%, #345F7B 100%)' }}
+          className="pointer-events-none absolute -inset-[22%] bg-[radial-gradient(closest-side,rgba(108,203,255,0.26),transparent)]"
         />
-        <img
-          src="/images/harini.webp"
-          alt="Portrait of Harini V in a black blazer"
-          width="640"
-          height="640"
-          fetchpriority="high"
-          decoding="async"
-          className="relative h-full w-full rounded-full bg-ink-900 object-cover"
-        />
+        <motion.div className="relative h-full w-full" style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}>
+          {/* two tilted outlines, swaying slowly in opposite directions */}
+          <motion.div aria-hidden="true" className="pointer-events-none absolute -inset-2" style={{ x: farX, y: farY, z: -60 }}>
+            <div className="frame-tilt-back h-full w-full rounded-[2rem] border border-accent-primary/35" />
+          </motion.div>
+          <motion.div aria-hidden="true" className="pointer-events-none absolute -inset-3" style={{ x: nearX, y: nearY, z: -30 }}>
+            <div className="frame-tilt h-full w-full rounded-[2rem] border border-accent-primary/80" />
+          </motion.div>
+
+          <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] bg-ink-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-accent-primary/40">
+            <img
+              src="/images/harini-portrait.webp"
+              alt="Portrait of Harini V in a black blazer"
+              width="800"
+              height="1000"
+              fetchpriority="high"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+            {/* light on the photo under the mouse */}
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style={{ background: glare }}
+            />
+          </div>
+
+          {/* name plate, floating in front of the photo */}
+          <motion.div
+            className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-accent-primary/30 bg-ink-950/85 px-4 py-3 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
+            style={{ z: 45 }}
+          >
+            <div className="min-w-0">
+              <p className="font-display text-lg font-semibold leading-tight text-white">{profile.name}</p>
+              <p className="mt-1 text-xs font-semibold leading-snug text-accent-primary [text-shadow:0_0_14px_rgba(108,203,255,0.6)] sm:text-sm">
+                {profile.roles[0]}
+              </p>
+            </div>
+            <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-accent-primary" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-primary" />
+            </span>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* guided tour prompt */}
-      <motion.div {...item(1.1)} className="mt-9 flex justify-center">
+      <motion.div {...item(1.1)} className="mt-12 flex justify-center">
         <button
           type="button"
           onClick={startTour}
@@ -100,8 +164,8 @@ export default function Home() {
               <button type="button" className="btn btn-primary" onClick={() => scrollToSection('projects')} {...hoverProps('projects')}>
                 View Projects
               </button>
-              <a href={links.resume} download="Harini_V_Resume.pdf" className="btn btn-ghost" {...hoverProps('resume')}>
-                <Download className="h-4 w-4" /> Download Resume
+              <a href={links.resume} target="_blank" rel="noreferrer" className="btn btn-ghost" {...hoverProps('resume')}>
+                <FileText className="h-4 w-4" /> View Resume
               </a>
               <button type="button" className="btn btn-ghost" onClick={() => scrollToSection('contact')} {...hoverProps('contact')}>
                 <Send className="h-4 w-4" /> Contact Me

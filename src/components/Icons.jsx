@@ -39,7 +39,7 @@ export function Icon({ name, className = 'h-5 w-5' }) {
 }
 
 export const accentClasses = {
-  primary: { text: 'text-accent-primary', bg: 'bg-accent-primary/10', ring: 'ring-accent-primary/30', glow: 'rgba(140,196,230,0.28)' },
-  secondary: { text: 'text-accent-secondary', bg: 'bg-accent-secondary/10', ring: 'ring-accent-secondary/30', glow: 'rgba(186,219,238,0.24)' },
+  primary: { text: 'text-accent-primary', bg: 'bg-accent-primary/10', ring: 'ring-accent-primary/30', glow: 'rgba(108,203,255,0.28)' },
+  secondary: { text: 'text-accent-secondary', bg: 'bg-accent-secondary/10', ring: 'ring-accent-secondary/30', glow: 'rgba(181,227,255,0.24)' },
   tertiary: { text: 'text-accent-tertiary', bg: 'bg-accent-tertiary/10', ring: 'ring-accent-tertiary/30', glow: 'rgba(163,204,228,0.28)' },
 };

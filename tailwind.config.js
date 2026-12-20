@@ -14,9 +14,9 @@ export default {
           600: '#345F7B', // strong borders, inactive bars
         },
         accent: {
-          primary: '#8CC4E6', // links, buttons, active states
-          secondary: '#BADBEE', // secondary labels
-          tertiary: '#A3CCE4', // rare tertiary marks
+          primary: '#6CCBFF', // links, buttons, active states
+          secondary: '#B5E3FF', // secondary labels
+          tertiary: '#93D8FF', // rare tertiary marks
         },
         slate: {
           100: '#E9F2F7',

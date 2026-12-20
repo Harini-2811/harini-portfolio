@@ -16,13 +16,13 @@ const SNIPPETS = [
   '{ }',
   '</>',
 ];
-const COLORS = ['140,196,230', '128,164,186', '186,219,238'];
+const COLORS = ['108,203,255', '128,164,186', '181,227,255'];
 // Snippets fade out while they would sit behind any of these
 const CONTENT = 'h1, h2, h3, p, a, button, label, figure, img, .chip, .glass';
 // Light rays fan out from above the top right: left %, width px, lean, sway seconds, strength
 const RAYS = [
-  { left: 34, width: 150, lean: 26, time: 19, strength: 0.09 },
-  { left: 52, width: 230, lean: 17, time: 25, strength: 0.12 },
+  { left: 34, width: 150, lean: 26, time: 19, strength: 0.1 },
+  { left: 52, width: 230, lean: 17, time: 25, strength: 0.1 },
   { left: 68, width: 120, lean: 9, time: 16, strength: 0.1 },
   { left: 82, width: 200, lean: 1, time: 22, strength: 0.1 },
 ];
@@ -126,8 +126,8 @@ export default function CodeBackground() {
         if (b.show < 0.02) continue;
         const a = b.alpha * b.show;
         ctx.lineWidth = 0.8;
-        ctx.strokeStyle = `rgba(186,219,238,${a})`;
-        ctx.fillStyle = `rgba(140,196,230,${a * 0.18})`;
+        ctx.strokeStyle = `rgba(181,227,255,${a})`;
+        ctx.fillStyle = `rgba(108,203,255,${a * 0.18})`;
         ctx.beginPath();
         ctx.arc(x, b.y, b.r, 0, Math.PI * 2);
         ctx.fill();
@@ -181,7 +181,7 @@ export default function CodeBackground() {
         ctx.stroke();
       }
       const head = sparkAt(spark, dist);
-      ctx.shadowColor = 'rgba(140,196,230,1)';
+      ctx.shadowColor = 'rgba(108,203,255,1)';
       ctx.shadowBlur = 16;
       ctx.fillStyle = `rgba(240,248,253,${0.85 * fade})`;
       ctx.beginPath();
@@ -255,10 +255,10 @@ export default function CodeBackground() {
         className="absolute inset-0"
         style={{
           background: [
-            'radial-gradient(1000px 640px at 78% -8%, rgba(36, 108, 156, 0.30), transparent 66%)',
-            'radial-gradient(900px 620px at 100% 108%, rgba(16, 70, 108, 0.36), transparent 64%)',
+            'radial-gradient(1000px 640px at 78% -8%, rgba(26, 124, 198, 0.30), transparent 66%)',
+            'radial-gradient(900px 620px at 100% 108%, rgba(16, 92, 152, 0.30), transparent 64%)',
             'radial-gradient(900px 700px at -8% 100%, rgba(5, 14, 20, 0.55), transparent 66%)',
-            'linear-gradient(180deg, #06202F 0%, #051926 55%, #050E14 100%)',
+            'linear-gradient(180deg, #061A2A 0%, #05121D 55%, #040B13 100%)',
           ].join(', '),
         }}
       />

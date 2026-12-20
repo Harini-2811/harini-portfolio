@@ -45,7 +45,7 @@ function AchievementCard({ a, index, onProof }) {
       >
         <div className="flex items-start justify-between gap-4">
           <span className={`grid h-12 w-12 place-items-center rounded-xl ring-1 ${c.bg} ${c.ring} ${c.text}`}>
-            <Icon name={a.icon} className="h-6 w-6" />
+            <Icon name={a.icon} className={`icon-act icon-act-${a.icon} h-6 w-6`} />
           </span>
           <span className={`font-display text-3xl font-bold ${c.text}`}>
             <CountUp value={a.stat.value} prefix={a.stat.prefix} suffix={a.stat.suffix} />
@@ -60,7 +60,7 @@ function AchievementCard({ a, index, onProof }) {
                 View proof <ExternalLink className="h-3.5 w-3.5" />
               </a>
             ) : (
-              <button type="button" onClick={() => onProof(a)} className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text} hover:underline`}>
+              <button type="button" onClick={() => onProof({ ...a, origin: ref.current })} className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text} hover:underline`}>
                 <ImageIcon className="h-3.5 w-3.5" /> View proof{a.proof.length > 1 ? ` (${a.proof.length})` : ''}
               </button>
             )}
@@ -85,7 +85,7 @@ export default function Achievements() {
         </ul>
       </div>
       <AnimatePresence>
-        {viewing && <ProofViewer title={viewing.title} items={viewing.proof} onClose={close} />}
+        {viewing && <ProofViewer title={viewing.title} items={viewing.proof} origin={viewing.origin} onClose={close} />}
       </AnimatePresence>
     </section>
   );

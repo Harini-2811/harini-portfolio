@@ -24,7 +24,7 @@ npm run preview    # serves /dist locally to check the final build
 ```
 harini-portfolio/
 ├── public/
-│   ├── resume.pdf                 downloadable resume
+│   ├── resume.pdf                 resume (opens in a new tab)
 │   ├── favicon.svg
 │   └── images/
 │       ├── harini.webp            profile photo (About section)
@@ -112,7 +112,7 @@ and add `VITE_FORMSPREE_ID` under Site configuration → Environment variables.
 ## 6. Launch checklist
 
 - [ ] Contact form test message arrives in Gmail
-- [ ] Resume downloads correctly
+- [ ] Resume opens in a new tab
 - [ ] All social, GitHub and live-demo links open
 - [ ] Checked on phone, tablet and laptop
 - [ ] Lighthouse (Chrome DevTools → Lighthouse) performance and accessibility above 90
