@@ -19,12 +19,16 @@ export default {
           tertiary: '#93D8FF', // rare tertiary marks
         },
         slate: {
-          100: '#E9F2F7',
-          200: '#DAE7EF',
-          300: '#D0E0E9',
-          400: '#BFD2DD',
-          500: '#7F9BAB',
+          100: '#F2F5F7',
+          200: '#E6EAEE',
+          300: '#E6EAEE',
+          400: '#B4BDC6',
+          500: '#8C96A0',
         },
+      },
+      // Labels and icons are silver; blue stays for glows, lines and buttons
+      textColor: {
+        accent: { primary: '#D5DCE3', secondary: '#D5DCE3', tertiary: '#D5DCE3' },
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'Poppins', 'system-ui', 'sans-serif'],
