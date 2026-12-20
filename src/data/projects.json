@@ -10,8 +10,8 @@
       "JavaScript",
       "PrismJS"
     ],
-    "thumbnail": "/images/projects/formwork-json-studio.svg",
-    "thumbnailAlt": "Illustration of messy JSON turned into clean, anonymised JSON",
+    "thumbnail": "/images/projects/formwork-json-studio.webp",
+    "thumbnailAlt": "Glowing curly braces around a data cube, with messy data on the left and tidy rows on the right",
     "github": "https://github.com/Harini-2811/Formwork-Json-Studio",
     "live": "https://formwork-json-studio.vercel.app/",
     "caseStudy": {
@@ -39,8 +39,8 @@
       "Pandas",
       "Plotly"
     ],
-    "thumbnail": "/images/projects/aqua-ai.svg",
-    "thumbnailAlt": "Illustration of a water drop beside a demand chart with a forecast line",
+    "thumbnail": "/images/projects/aqua-ai.webp",
+    "thumbnailAlt": "Glowing water drop with a neural network inside, above rippling water, with demand waves turning into a dotted forecast",
     "github": "https://github.com/Harini-2811/water-demand-forecasting",
     "live": "https://water-demand-forecastinggit-zmehfja8vshaqcmsqvurtx.streamlit.app/",
     "caseStudy": {
