@@ -9,7 +9,7 @@ export default function SectionHeading({ title, subtitle, align = 'left' }) {
         {title}
         <motion.span
           aria-hidden="true"
-className="mt-3 block h-[3px] w-full origin-left rounded-full bg-accent-primary"          initial={{ scaleX: 0 }}
+className="mt-3 block h-[3px] w-full origin-left rounded-full bg-accent-primary shadow-[0_0_14px_rgba(108,203,255,0.75)]"          initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}

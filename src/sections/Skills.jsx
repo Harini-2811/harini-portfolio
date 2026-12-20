@@ -16,7 +16,7 @@ const TECH = {
   React: { glyph: '⚛', color: '#61DAFB' },
   'Node.js': { glyph: 'N', color: '#5FA04E' },
   'Express.js': { glyph: 'Ex', color: '#DAE7EF' },
-  'REST API': { glyph: 'API', color: '#8CC4E6' },
+  'REST API': { glyph: 'API', color: '#6CCBFF' },
   MySQL: { glyph: 'SQL', color: '#6FA6CF' },
   Git: { glyph: 'git', color: '#F05032' },
 };
@@ -39,7 +39,7 @@ function SkillGlyph({ name }) {
       </span>
     );
   }
-  const t = TECH[name] ?? { glyph: name[0], color: '#8CC4E6' };
+  const t = TECH[name] ?? { glyph: name[0], color: '#6CCBFF' };
   return (
     <span className={base} style={{ color: t.color }} aria-hidden="true">
       {t.glyph}

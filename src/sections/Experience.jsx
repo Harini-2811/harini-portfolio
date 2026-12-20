@@ -73,7 +73,7 @@ export default function Experience() {
             style={{ top: tipTop, opacity: tipOpacity }}
           >
             <span className="absolute -left-px bottom-0 h-20 w-[2px] bg-gradient-to-t from-white to-transparent" />
-            <span className="absolute -left-4 -top-4 h-8 w-8 rounded-full bg-[radial-gradient(closest-side,rgba(186,219,238,0.55),transparent)]" />
+            <span className="absolute -left-4 -top-4 h-8 w-8 rounded-full bg-[radial-gradient(closest-side,rgba(181,227,255,0.55),transparent)]" />
             {SPARKS.map((s) => (
               <svg
                 key={s.delay}
