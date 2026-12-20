@@ -250,15 +250,15 @@ export default function CodeBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* ocean-blue backdrop with light from above, deepening toward the bottom left */}
+      {/* near-black backdrop with light from above, deepening toward the bottom left */}
       <div
         className="absolute inset-0"
         style={{
           background: [
-            'radial-gradient(1000px 640px at 78% -8%, rgba(26, 124, 198, 0.24), transparent 66%)',
-            'radial-gradient(900px 620px at 100% 108%, rgba(16, 92, 152, 0.22), transparent 64%)',
-            'radial-gradient(900px 700px at -8% 100%, rgba(2, 7, 12, 0.6), transparent 66%)',
-            'linear-gradient(180deg, #04131F 0%, #030C14 55%, #02070C 100%)',
+            'radial-gradient(1000px 640px at 78% -8%, rgba(26, 124, 198, 0.15), transparent 66%)',
+            'radial-gradient(900px 620px at 100% 108%, rgba(16, 92, 152, 0.13), transparent 64%)',
+            'radial-gradient(900px 700px at -8% 100%, rgba(1, 3, 5, 0.6), transparent 66%)',
+            'linear-gradient(180deg, #030A10 0%, #020609 55%, #010304 100%)',
           ].join(', '),
         }}
       />
