@@ -39,7 +39,7 @@ export default function Navbar() {
       />
       <nav
         aria-label="Main"
-        className={`transition-all duration-300 ${scrolled ? 'border-b border-ink-700 bg-[#05141F]/85 backdrop-blur-xl' : 'bg-transparent'}`}
+        className={`transition-all duration-300 ${scrolled ? 'border-b border-ink-700 bg-[#030E17]/85 backdrop-blur-xl' : 'bg-transparent'}`}
       >
         <div className="container-page flex h-16 items-center justify-between">
           <a href="#home" className="font-mono text-lg font-semibold text-white" aria-label="Harini V, back to top">
