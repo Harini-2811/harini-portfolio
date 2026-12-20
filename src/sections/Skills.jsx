@@ -12,16 +12,18 @@ const TECH = {
   'C++': { glyph: 'C++', color: '#659AD2' },
   C: { glyph: 'C', color: '#A8B9CC' },
   HTML: { glyph: '</>', color: '#E34F26' },
-  CSS: { glyph: '{}', color: '#2965F1' },
+  CSS: { glyph: '{}', color: '#5B8DF6' },
   React: { glyph: '⚛', color: '#61DAFB' },
   'Node.js': { glyph: 'N', color: '#5FA04E' },
-  MySQL: { glyph: 'SQL', color: '#4479A1' },
+  'Express.js': { glyph: 'Ex', color: '#DAE7EF' },
+  'REST API': { glyph: 'API', color: '#8CC4E6' },
+  MySQL: { glyph: 'SQL', color: '#6FA6CF' },
   Git: { glyph: 'git', color: '#F05032' },
 };
 const SOFT = { Teamwork: Users, Communication: MessageCircle, 'Problem-Solving': Puzzle, Presentation };
 
 function SkillGlyph({ name }) {
-  const base = 'grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-800 font-mono text-[11px] font-bold';
+  const base = 'grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-950 font-mono text-[11px] font-bold';
   if (name === 'GitHub') {
     return (
       <span className={`${base} text-white`}>
@@ -37,7 +39,7 @@ function SkillGlyph({ name }) {
       </span>
     );
   }
-  const t = TECH[name] ?? { glyph: name[0], color: '#7FA6F0' };
+  const t = TECH[name] ?? { glyph: name[0], color: '#8CC4E6' };
   return (
     <span className={base} style={{ color: t.color }} aria-hidden="true">
       {t.glyph}

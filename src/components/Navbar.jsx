@@ -59,7 +59,7 @@ export default function Navbar() {
                   {active === id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-lg bg-ink-800 ring-1 ring-accent-primary/30"
+                      className="absolute inset-0 -z-10 rounded-lg bg-ink-700 ring-1 ring-accent-primary/50"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}

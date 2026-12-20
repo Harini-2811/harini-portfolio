@@ -10,7 +10,8 @@
       "JavaScript",
       "PrismJS"
     ],
-    "thumbnail": "",
+    "thumbnail": "/images/projects/formwork-json-studio.svg",
+    "thumbnailAlt": "Illustration of messy JSON turned into clean, anonymised JSON",
     "github": "https://github.com/Harini-2811/Formwork-Json-Studio",
     "live": "https://formwork-json-studio.vercel.app/",
     "caseStudy": {
@@ -38,7 +39,8 @@
       "Pandas",
       "Plotly"
     ],
-    "thumbnail": "",
+    "thumbnail": "/images/projects/aqua-ai.svg",
+    "thumbnailAlt": "Illustration of a water drop beside a demand chart with a forecast line",
     "github": "https://github.com/Harini-2811/water-demand-forecasting",
     "live": "https://water-demand-forecastinggit-zmehfja8vshaqcmsqvurtx.streamlit.app/",
     "caseStudy": {
