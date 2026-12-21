@@ -1,5 +1,5 @@
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { FileText, Send } from 'lucide-react';
+import { FileText, FolderOpen, Send } from 'lucide-react';
 import { BrandIcon } from '../components/Icons.jsx';
 import useTyping from '../hooks/useTyping.js';
 import { scrollToSection, useSite } from '../context/SiteContext.jsx';
@@ -88,9 +88,6 @@ function Portrait() {
           >
             <div className="min-w-0">
               <p className="font-display text-lg font-semibold leading-tight text-white">{profile.name}</p>
-              <p className="mt-1 text-xs font-semibold leading-snug text-accent-primary [text-shadow:0_0_14px_rgba(255,255,255,0.35)] sm:text-sm">
-                {profile.roles[0]}
-              </p>
             </div>
             <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-accent-primary" />
@@ -136,7 +133,10 @@ export default function Home() {
               </span>
             </motion.p>
             <motion.p {...item(0.45)} className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              {profile.subtext}
+              {/* "2nd" is shown with the "nd" raised */}
+              {profile.subtext.split(/(\d+)(st|nd|rd|th)\b/).map((part, i) =>
+                i % 3 === 2 ? <sup key={i} className="text-[0.65em]">{part}</sup> : part,
+              )}
             </motion.p>
 
             <motion.figure
@@ -149,8 +149,8 @@ export default function Home() {
             </motion.figure>
 
             <motion.div {...item(0.75)} className="mt-8 flex flex-wrap gap-3">
-              <button type="button" className="btn btn-primary" onClick={() => scrollToSection('projects')} {...hoverProps('projects')}>
-                View Projects
+              <button type="button" className="btn btn-ghost" onClick={() => scrollToSection('projects')} {...hoverProps('projects')}>
+                <FolderOpen className="h-4 w-4" color="#FBBF24" /> View Projects
               </button>
               <a href={links.resume} target="_blank" rel="noreferrer" className="btn btn-ghost" {...hoverProps('resume')}>
                 <FileText className="h-4 w-4" color="#F87171" /> View Resume
