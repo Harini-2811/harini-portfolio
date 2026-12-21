@@ -172,7 +172,7 @@
 }
 
 /* Base colour under the fixed gradient layer (also shows behind the loader) */
-body { background: #101113; }
+body { background: #0C0D0F; }
 
 /* A slow band of light sweeping diagonally across the page */
 .bg-shine {
