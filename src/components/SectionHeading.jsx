@@ -25,7 +25,7 @@ export default function SectionHeading({ title, subtitle, align = 'left' }) {
         {num && (
           <motion.span
             aria-hidden="true"
-            className="grid h-9 min-w-[2.5rem] place-items-center rounded-md bg-accent-primary px-2 font-mono text-base font-bold text-ink-950 shadow-[3px_3px_0_#3A4751]"
+            className="grid h-9 min-w-[2.5rem] place-items-center rounded-md bg-accent-primary px-2 font-mono text-base font-bold text-ink-950 shadow-[3px_3px_0_#30363D]"
             initial={{ scale: 0.6, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}

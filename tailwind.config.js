@@ -9,16 +9,16 @@ export default {
         white: '#CCD0CF', // silver: headings and strong text
         ink: {
           950: '#000000', // page: pure black
-          900: '#06141B', // every box: the palette's darkest navy
-          800: '#06141B', // every box: same navy, so all boxes match
-          700: '#2B3944', // hairlines             (navy + 14% silver)
-          600: '#3A4751', // borders               (navy + 22% silver)
-          500: '#525E66', // borders of labels     (navy + 35% silver)
+          900: '#0D1117', // every box: dark blue-charcoal, sits cleanly on black
+          800: '#0D1117', // every box: same navy, so all boxes match
+          700: '#21262D', // hairlines             (navy + 14% silver)
+          600: '#30363D', // borders               (navy + 22% silver)
+          500: '#484F58', // borders of labels     (navy + 35% silver)
         },
         accent: {
           primary: '#CCD0CF', // silver: links, buttons, active states
           secondary: '#B3B9B9', // silver, a touch softer: secondary labels
-          tertiary: '#525E66',
+          tertiary: '#484F58',
         },
         slate: {
           100: '#CCD0CF',

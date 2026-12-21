@@ -53,7 +53,7 @@ export default function Navbar() {
       >
         <div className="container-page flex h-[72px] items-center justify-between gap-6">
           <a href="#home" className="flex items-center gap-3" aria-label="Harini V, back to top">
-            <span className="grid h-9 w-9 place-items-center rounded-md bg-accent-primary font-mono text-sm font-bold text-ink-950 shadow-[3px_3px_0_#3A4751]">
+            <span className="grid h-9 w-9 place-items-center rounded-md bg-accent-primary font-mono text-sm font-bold text-ink-950 shadow-[3px_3px_0_#30363D]">
               HV
             </span>
             <span className="font-mono text-base font-bold text-white">Harini V</span>
@@ -72,7 +72,7 @@ export default function Navbar() {
                   {active === id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-md bg-accent-primary shadow-[3px_3px_0_#3A4751]"
+                      className="absolute inset-0 -z-10 rounded-md bg-accent-primary shadow-[3px_3px_0_#30363D]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
