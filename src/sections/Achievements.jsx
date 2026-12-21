@@ -4,7 +4,7 @@ import { ExternalLink, Image as ImageIcon } from 'lucide-react';
 import ProofViewer from '../components/ProofViewer.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import CountUp from '../components/CountUp.jsx';
-import { Icon, accentClasses } from '../components/Icons.jsx';
+import { ICON_COLOR, Icon } from '../components/Icons.jsx';
 import achievements from '../data/achievements.json';
 
 function AchievementCard({ a, index, onProof }) {
@@ -14,7 +14,6 @@ function AchievementCard({ a, index, onProof }) {
   const ry = useMotionValue(0);
   const srx = useSpring(rx, { stiffness: 200, damping: 18 });
   const sry = useSpring(ry, { stiffness: 200, damping: 18 });
-  const c = accentClasses[a.accent] ?? accentClasses.primary;
 
   const onMove = (e) => {
     if (reduce || e.pointerType !== 'mouse') return;
@@ -40,14 +39,14 @@ function AchievementCard({ a, index, onProof }) {
         ref={ref}
         onPointerMove={onMove}
         onPointerLeave={reset}
-        style={{ rotateX: srx, rotateY: sry, '--glow': c.glow }}
+        style={{ rotateX: srx, rotateY: sry }}
         className="glass box3d group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-shadow duration-300 hover:border-accent-primary/40"
       >
         <div className="flex items-start justify-between gap-4">
-          <span className={`grid h-12 w-12 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white`}>
+          <span className={`grid h-12 w-12 place-items-center rounded-xl border border-ink-500 bg-ink-900 text-white`}>
             <Icon name={a.icon} className={`icon-act icon-act-${a.icon} h-6 w-6`} />
           </span>
-          <span className={`font-display text-3xl font-bold ${c.text}`}>
+          <span className="font-sans text-3xl font-bold text-accent-primary">
             <CountUp value={a.stat.value} prefix={a.stat.prefix} suffix={a.stat.suffix} />
           </span>
         </div>
@@ -56,12 +55,12 @@ function AchievementCard({ a, index, onProof }) {
         {a.proof?.length > 0 && (
           <div className="mt-5">
             {a.proof[0].type === 'link' ? (
-              <a href={a.proof[0].url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text} hover:underline`}>
-                View proof <ExternalLink className="h-3.5 w-3.5" />
+              <a href={a.proof[0].url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 text-sm font-medium text-accent-primary hover:underline`}>
+                View proof <ExternalLink className="h-3.5 w-3.5" color={ICON_COLOR.link} />
               </a>
             ) : (
-              <button type="button" onClick={() => onProof({ ...a, origin: ref.current })} className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text} hover:underline`}>
-                <ImageIcon className="h-3.5 w-3.5" /> View proof{a.proof.length > 1 ? ` (${a.proof.length})` : ''}
+              <button type="button" onClick={() => onProof({ ...a, origin: ref.current })} className={`inline-flex items-center gap-1.5 text-sm font-medium text-accent-primary hover:underline`}>
+                <ImageIcon className="h-3.5 w-3.5" color={ICON_COLOR.image} /> View proof{a.proof.length > 1 ? ` (${a.proof.length})` : ''}
               </button>
             )}
           </div>
