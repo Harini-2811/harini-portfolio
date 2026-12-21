@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Binary, Cpu, Database, MessageCircle, Network, Presentation, Puzzle, Users } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
-import { BrandIcon, Icon } from '../components/Icons.jsx';
+import { BrandIcon, ICON_COLOR, Icon } from '../components/Icons.jsx';
 import skills from '../data/skills.json';
 
 // Small glyphs in each technology's own colour (kept local: no extra icon downloads)
@@ -15,25 +15,25 @@ const TECH = {
   CSS: { glyph: '{}', color: '#5B8DF6' },
   React: { glyph: '⚛', color: '#61DAFB' },
   'Node.js': { glyph: 'N', color: '#5FA04E' },
-  'Express.js': { glyph: 'Ex', color: '#FFFFFF' },
+  'Express.js': { glyph: 'Ex', color: '#E6EDF3' },
   'REST API': { glyph: 'API', color: '#6CCBFF' },
   MySQL: { glyph: 'SQL', color: '#6FA6CF' },
   Git: { glyph: 'git', color: '#F05032' },
 };
 const SOFT = {
-  Teamwork: { C: Users, color: '#F472B6' },
-  Communication: { C: MessageCircle, color: '#60A5FA' },
-  'Problem-Solving': { C: Puzzle, color: '#A78BFA' },
-  Presentation: { C: Presentation, color: '#FBBF24' },
+  Teamwork: { C: Users, color: ICON_COLOR.users },
+  Communication: { C: MessageCircle, color: ICON_COLOR.message },
+  'Problem-Solving': { C: Puzzle, color: ICON_COLOR.puzzle },
+  Presentation: { C: Presentation, color: ICON_COLOR.presentation },
   // Core computer science subjects
-  'Data Structures & Algorithms': { C: Binary, color: '#34D399' },
-  'Operating Systems': { C: Cpu, color: '#A78BFA' },
-  'Computer Networks': { C: Network, color: '#22D3EE' },
-  'Database Management Systems': { C: Database, color: '#5B9BD5' },
+  'Data Structures & Algorithms': { C: Binary, color: ICON_COLOR.binary },
+  'Operating Systems': { C: Cpu, color: ICON_COLOR.cpu },
+  'Computer Networks': { C: Network, color: ICON_COLOR.network },
+  'Database Management Systems': { C: Database, color: ICON_COLOR.database },
 };
 
 function SkillGlyph({ name }) {
-  const base = 'grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#1C1D20] font-mono text-[11px] font-bold';
+  const base = 'grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-800 font-mono text-[11px] font-bold';
   if (name === 'GitHub') {
     return (
       <span className={`${base} text-white`}>
@@ -49,7 +49,7 @@ function SkillGlyph({ name }) {
       </span>
     );
   }
-  const t = TECH[name] ?? { glyph: name[0], color: '#FFFFFF' };
+  const t = TECH[name] ?? { glyph: name[0], color: '#CCD0CF' };
   return (
     <span className={base} style={{ color: t.color }} aria-hidden="true">
       {t.glyph}
@@ -110,7 +110,7 @@ export default function Skills() {
             >
               <div className="glass box3d tilt3d h-full rounded-2xl p-6">
               <h3 className="flex items-center gap-3 text-base font-semibold">
-                <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/30 bg-[#0A0A0B] text-white">
+                <span className="grid h-9 w-9 place-items-center rounded-lg border border-ink-500 bg-ink-900 text-white">
                   <Icon name={group.icon} className="h-[18px] w-[18px]" />
                 </span>
                 {group.category}
@@ -119,7 +119,7 @@ export default function Skills() {
                 {group.skills.map((name) => (
                   <li
                     key={name}
-                    className="flex items-center gap-2 rounded-xl border border-white/25 bg-[#0A0A0B] py-1 pl-1 pr-3 text-sm font-medium text-white transition hover:border-accent-primary/50"
+                    className="flex items-center gap-2 rounded-xl border border-ink-500/80 bg-ink-900 py-1 pl-1 pr-3 text-sm font-medium text-white transition hover:border-accent-primary/50"
                   >
                     <SkillGlyph name={name} />
                     {name}

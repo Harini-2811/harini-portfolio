@@ -12,7 +12,49 @@ const brand = {
 };
 
 // Each brand in its own colour (LinkedIn's lighter blue reads better on dark)
-export const BRAND_COLOR = { github: '#FFFFFF', linkedin: '#3D9BF0', leetcode: '#FFA116', email: '#EA4335' };
+export const BRAND_COLOR = { github: '#E6EDF3', linkedin: '#3D9BF0', leetcode: '#FFA116', email: '#EA4335' };
+
+/*
+  One colour per symbol, used everywhere that symbol appears.
+  Change a value here and it changes across the whole site.
+*/
+export const ICON_COLOR = {
+  // achievements
+  trophy: '#FACC15', // gold
+  medal: '#F59E0B', // bronze-amber
+  award: '#C084FC', // purple ribbon
+  rocket: '#FB923C', // flame orange
+  // skills
+  code: '#4ADE80', // terminal green
+  layout: '#E34F26', // HTML orange
+  server: '#5FA04E', // Node green
+  database: '#5B9BD5', // database blue
+  git: '#F05032', // Git red
+  users: '#F472B6', // people pink
+  brain: '#E879F9', // AI magenta
+  binary: '#34D399',
+  cpu: '#F97316',
+  network: '#22D3EE',
+  message: '#60A5FA',
+  puzzle: '#A78BFA',
+  presentation: '#FBBF24',
+  // general
+  calendar: '#A78BFA', // violet
+  file: '#F87171', // resume / case study, PDF red
+  folder: '#B45309', // deep amber: shows on the silver button
+  send: '#60A5FA', // message blue
+  graduation: '#38BDF8', // sky blue
+  languages: '#22D3EE', // cyan
+  certificate: '#34D399', // verified green
+  image: '#2DD4BF', // proof photos, teal
+  link: '#2563EB', // outbound links, blue: shows on navy boxes and silver buttons
+  layers: '#818CF8', // full stack, indigo
+  globe: '#38BDF8', // web, sky blue
+  sparkles: '#FDE047', // other, yellow
+  check: '#4ADE80', // success green
+  arrowUp: '#CCD0CF',
+  expand: '#CCD0CF',
+};
 
 export function BrandIcon({ id, className = 'h-5 w-5' }) {
   if (id === 'email') return <Mail className={className} color={BRAND_COLOR.email} aria-hidden="true" />;
@@ -37,28 +79,13 @@ const lucide = {
   brain: BrainCircuit,
 };
 
-// A fitting colour for each symbol: gold trophy, rocket flame, LeetCode orange, Git red...
-export const ICON_COLOR = {
-  rocket: '#FF7A45',
-  medal: '#F5B83D',
-  award: '#C084FC',
-  trophy: '#FFD54A',
-  code: '#FFA116',
-  layout: '#E34F26',
-  server: '#5FA04E',
-  database: '#5B9BD5',
-  git: '#F05032',
-  users: '#F472B6',
-  brain: '#C084FC',
-};
-
 export function Icon({ name, className = 'h-5 w-5' }) {
   const C = lucide[name] ?? Code2;
   return <C className={className} color={ICON_COLOR[name] ?? 'currentColor'} aria-hidden="true" />;
 }
 
 export const accentClasses = {
-  primary: { text: 'text-accent-primary', bg: 'bg-accent-primary/10', ring: 'ring-accent-primary/30', glow: 'rgba(255,255,255,0.16)' },
-  secondary: { text: 'text-accent-secondary', bg: 'bg-accent-secondary/10', ring: 'ring-accent-secondary/30', glow: 'rgba(255,255,255,0.14)' },
-  tertiary: { text: 'text-accent-tertiary', bg: 'bg-accent-tertiary/10', ring: 'ring-accent-tertiary/30', glow: 'rgba(255,255,255,0.12)' },
+  primary: { text: 'text-accent-primary', bg: 'bg-accent-primary/10', ring: 'ring-accent-primary/30', glow: 'rgba(204,208,207,0.16)' },
+  secondary: { text: 'text-accent-secondary', bg: 'bg-accent-secondary/10', ring: 'ring-accent-secondary/30', glow: 'rgba(204,208,207,0.14)' },
+  tertiary: { text: 'text-accent-tertiary', bg: 'bg-accent-tertiary/10', ring: 'ring-accent-tertiary/30', glow: 'rgba(204,208,207,0.12)' },
 };

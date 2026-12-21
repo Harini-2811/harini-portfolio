@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Loader2, Send } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import Reveal from '../components/Reveal.jsx';
-import { BrandIcon } from '../components/Icons.jsx';
+import { BrandIcon, ICON_COLOR } from '../components/Icons.jsx';
 import profile from '../data/profile.json';
 import links from '../data/links.json';
 
@@ -29,13 +29,13 @@ function Field({ id, label, error, textarea, ...props }) {
       <Tag
         id={id}
         name={id}
-        className={`field ${textarea ? 'min-h-[140px] resize-y' : ''} ${error ? 'border-rose-400/60' : ''}`}
+        className={`field ${textarea ? 'min-h-[140px] resize-y' : ''} ${error ? 'border-accent-primary' : ''}`}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
         {...props}
       />
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-rose-300">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-accent-primary font-semibold">
           {error}
         </p>
       )}
@@ -94,7 +94,7 @@ export default function Contact() {
                     rel="noreferrer"
                     className="glass box3d tilt3d group flex items-center gap-4 rounded-2xl p-4 hover:border-accent-primary/50"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white transition group-hover:scale-110">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-500 bg-ink-900 text-white transition group-hover:scale-110">
                       <BrandIcon id={s.id} />
                     </span>
                     <span className="min-w-0">
@@ -124,7 +124,7 @@ export default function Contact() {
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 260, damping: 14 }}
                   >
-                    <Check className="h-10 w-10" />
+                    <Check className="h-10 w-10" color={ICON_COLOR.check} />
                   </motion.span>
                   <h3 className="mt-6 text-2xl font-bold">Message sent</h3>
                   <p className="mt-2 max-w-xs text-slate-400">Thank you for reaching out. I'll reply to your email soon.</p>
@@ -144,14 +144,14 @@ export default function Contact() {
                   <input type="text" name="_gotcha" value={values._gotcha} onChange={update} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
                   {status === 'error' && (
-                    <p className="rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200" role="alert">
+                    <p className="rounded-xl border border-2 border-accent-primary bg-ink-900 px-4 py-3 text-sm text-white" role="alert">
                       {FORM_ID ? 'Your message could not be sent. Check your connection and try again, or email ' : 'The contact form is not connected yet. Please email '}
                       <a href={`mailto:${links.email}`} className="font-semibold underline">{links.email}</a>.
                     </p>
                   )}
 
                   <button type="submit" disabled={status === 'sending'} className="btn btn-primary w-full sm:w-auto">
-                    {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                    {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" color={ICON_COLOR.send} />}
                     {status === 'sending' ? 'Sending…' : 'Send message'}
                   </button>
                 </motion.form>

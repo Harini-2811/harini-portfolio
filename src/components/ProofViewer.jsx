@@ -72,7 +72,7 @@ export default function ProofViewer({ title, items, onClose, origin }) {
         className="relative flex max-h-full w-full max-w-3xl flex-col items-center"
       >
         <motion.div {...fade} transition={{ duration: 0.25 }} className="mb-3 flex w-full items-center justify-between gap-4">
-          <p className="font-display text-lg font-semibold text-white">{title}</p>
+          <p className="font-sans text-lg font-bold text-white">{title}</p>
           <button
             ref={closeRef}
             type="button"

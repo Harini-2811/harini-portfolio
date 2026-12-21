@@ -10,8 +10,15 @@
   ],
   "quote": "You can't add days to your life, but you can add life to your days, and I intend to make every day count.",
   "about": {
-    "lead": "I turn curiosity into code, and code into impact.",
-    "body": "I'm Harini V, a second-year Computer Science Engineering student with a relentless drive to build AI-integrated full stack applications that solve real problems. From shipping contributions to open-source projects across a 43,000+ participant community, to engineering machine learning systems for sustainability, and competing among the top teams in national hackathons, I learn fastest by building. I pair analytical depth, shown by 400+ solved LeetCode problems and active contest participation, with a collaborative spirit and clear communication. I believe growth is built daily, and my philosophy is simple: make every day count."
+    "lead": "Every story needs a hero. Mine has a laptop, a notebook, and a semicolon missing somewhere on line 47.",
+    "intro": "Hi, I'm Harini V, a **second-year Computer Science** student building **AI-integrated full stack apps**. I don't wait until I know everything. I **start building**, and the learning catches up.",
+    "highlights": [
+      "I walked into open source with **43,000+** other people and came out ranked **#536** at **GSSoC 2026**, in the **top 2%**.",
+      "At the **ORION AI** hackathon, I built an **illegal dumping hotspot predictor**. Yes, I talked trash in front of judges. They gave me **1st prize**.",
+      "My longest relationship? **400+ LeetCode problems**. Some took minutes, some took my peace of mind. All of them taught me **not to quit**."
+    ],
+    "outro": "**Music** is the one background process I never kill. When my thoughts refuse to compile, I **journal**, write a **poem**, or **sketch**. Poetry taught me every word counts, sketching taught me patience, and programming taught me one missing bracket can ruin a perfectly good evening.",
+    "closing": "My philosophy is simple: **make every day count**."
   },
   "aboutStats": [
      {

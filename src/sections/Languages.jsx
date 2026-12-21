@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Languages as LanguagesIcon } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import languages from '../data/languages.json';
+import { ICON_COLOR } from '../components/Icons.jsx';
 
 const LEVELS = 5; // LinkedIn-style scale: elementary → native
 
@@ -22,8 +23,8 @@ export default function Languages() {
               className="glass box3d card-hover rounded-2xl p-6"
             >
               <div className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white">
-                  <LanguagesIcon className="h-6 w-6" color="#22D3EE" aria-hidden="true" />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-ink-500 bg-ink-900 text-white">
+                  <LanguagesIcon className="h-6 w-6" color={ICON_COLOR.languages} aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="text-xl font-semibold">{lang.name}</h3>

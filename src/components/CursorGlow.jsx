@@ -55,16 +55,5 @@ export default function CursorGlow() {
     };
   }, [enabled, x, y]);
 
-  if (!enabled) return null;
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[1] h-[520px] w-[520px] rounded-full"
-      style={{
-        x: sx,
-        y: sy,
-        background: 'radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 40%, transparent 70%)',
-      }}
-    />
-  );
+  return null;
 }

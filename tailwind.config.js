@@ -4,33 +4,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Black and white: graphite surfaces, white accents.
-        // Other values are tints and blends of those, for text and surface steps.
+        // Black page; navy #11212D and silver #CCD0CF from the palette for everything on it.
+        // Every other step is a flat mix of those two (no gradients anywhere).
+        white: '#CCD0CF', // silver: headings and strong text
         ink: {
-          950: '#0C0D0F', // deepest surfaces: inputs, nav, text on light buttons
-          900: '#17191C', // buttons, menus
-          800: '#202226', // raised surfaces, chips
-          700: '#32363B', // hairlines
-          600: '#484D54', // strong borders, inactive bars
-          500: '#5A6068', // borders of labels and icon boxes
+          950: '#000000', // page: pure black
+          900: '#06141B', // every box: the palette's darkest navy
+          800: '#06141B', // every box: same navy, so all boxes match
+          700: '#2B3944', // hairlines             (navy + 14% silver)
+          600: '#3A4751', // borders               (navy + 22% silver)
+          500: '#525E66', // borders of labels     (navy + 35% silver)
         },
         accent: {
-          primary: '#FFFFFF', // white: links, buttons, active states
-          secondary: '#FFFFFF', // white: secondary labels
-          tertiary: '#F1F3F5', // soft white: rare tertiary marks
+          primary: '#CCD0CF', // silver: links, buttons, active states
+          secondary: '#B3B9B9', // silver, a touch softer: secondary labels
+          tertiary: '#525E66',
         },
         slate: {
-          100: '#FFFFFF',
-          200: '#F7F8F9',
-          300: '#F1F3F5',
-          400: '#D6DBE0',
-          500: '#8C96A0',
+          100: '#CCD0CF',
+          200: '#CCD0CF',
+          300: '#C1C6C6', // body text
+          400: '#A3AAAB', // muted text
+          500: '#818A8E',
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'Poppins', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['Sora', 'system-ui', 'sans-serif'], // titles and subtitles
+        sans: ['Manrope', 'system-ui', 'sans-serif'], // all content, menu and logo
+        mono: ['Manrope', 'system-ui', 'sans-serif'], // same as content, so every label matches
       },
       keyframes: {
         'ping-soft': {

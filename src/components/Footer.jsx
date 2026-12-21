@@ -1,6 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import links from '../data/links.json';
-import { BrandIcon } from './Icons.jsx';
+import { BrandIcon, ICON_COLOR } from './Icons.jsx';
 
 export default function Footer() {
   return (
@@ -24,7 +24,7 @@ export default function Footer() {
 
         <div className="mt-8 flex justify-center border-t border-ink-700 pt-6 text-sm text-slate-400">
           <a href="#home" className="inline-flex items-center gap-2 text-slate-400 transition hover:text-accent-primary">
-            Back to top <ArrowUp className="h-4 w-4" />
+            Back to top <ArrowUp className="h-4 w-4" color={ICON_COLOR.arrowUp} />
           </a>
         </div>
       </div>

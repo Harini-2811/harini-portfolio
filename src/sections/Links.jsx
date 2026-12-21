@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
-import { BrandIcon } from '../components/Icons.jsx';
+import { BrandIcon, ICON_COLOR } from '../components/Icons.jsx';
 import { useSite } from '../context/SiteContext.jsx';
 import links from '../data/links.json';
 
@@ -29,13 +29,13 @@ export default function Links() {
                 onMouseLeave={() => setHover(null)}
                 className="glass box3d tilt3d group flex h-full items-start gap-5 rounded-2xl p-6"
               >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/30 bg-[#0A0A0B] text-white transition group-hover:scale-110">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-ink-500 bg-ink-900 text-white transition group-hover:scale-110">
                   <BrandIcon id={l.id} className="h-7 w-7" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-3">
-                    <span className="font-display text-xl font-semibold text-white">{l.label}</span>
-                    <ArrowUpRight className="h-5 w-5 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-secondary" />
+                    <span className="font-mono text-lg font-semibold text-white">{l.label}</span>
+                    <ArrowUpRight color={ICON_COLOR.link} className="h-5 w-5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-secondary" />
                   </span>
                   <span className="mt-0.5 block truncate font-mono text-sm text-accent-secondary">{l.handle}</span>
                   <span className="mt-3 block text-sm leading-relaxed text-slate-400">{l.description}</span>
