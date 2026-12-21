@@ -11,10 +11,13 @@ const brand = {
     'M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z',
 };
 
+// Each brand in its own colour (LinkedIn's lighter blue reads better on dark)
+export const BRAND_COLOR = { github: '#FFFFFF', linkedin: '#3D9BF0', leetcode: '#FFA116', email: '#EA4335' };
+
 export function BrandIcon({ id, className = 'h-5 w-5' }) {
-  if (id === 'email') return <Mail className={className} aria-hidden="true" />;
+  if (id === 'email') return <Mail className={className} color={BRAND_COLOR.email} aria-hidden="true" />;
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} style={{ color: BRAND_COLOR[id] }} fill="currentColor" aria-hidden="true">
       <path d={brand[id]} />
     </svg>
   );
@@ -33,13 +36,27 @@ const lucide = {
   users: Users,
 };
 
+// A fitting colour for each symbol: gold trophy, rocket flame, LeetCode orange, Git red...
+export const ICON_COLOR = {
+  rocket: '#FF7A45',
+  medal: '#F5B83D',
+  award: '#C084FC',
+  trophy: '#FFD54A',
+  code: '#FFA116',
+  layout: '#E34F26',
+  server: '#5FA04E',
+  database: '#5B9BD5',
+  git: '#F05032',
+  users: '#F472B6',
+};
+
 export function Icon({ name, className = 'h-5 w-5' }) {
   const C = lucide[name] ?? Code2;
-  return <C className={className} aria-hidden="true" />;
+  return <C className={className} color={ICON_COLOR[name] ?? 'currentColor'} aria-hidden="true" />;
 }
 
 export const accentClasses = {
-  primary: { text: 'text-accent-primary', bg: 'bg-accent-primary/10', ring: 'ring-accent-primary/30', glow: 'rgba(108,203,255,0.28)' },
-  secondary: { text: 'text-accent-secondary', bg: 'bg-accent-secondary/10', ring: 'ring-accent-secondary/30', glow: 'rgba(181,227,255,0.24)' },
-  tertiary: { text: 'text-accent-tertiary', bg: 'bg-accent-tertiary/10', ring: 'ring-accent-tertiary/30', glow: 'rgba(163,204,228,0.28)' },
+  primary: { text: 'text-accent-primary', bg: 'bg-accent-primary/10', ring: 'ring-accent-primary/30', glow: 'rgba(255,255,255,0.16)' },
+  secondary: { text: 'text-accent-secondary', bg: 'bg-accent-secondary/10', ring: 'ring-accent-secondary/30', glow: 'rgba(255,255,255,0.14)' },
+  tertiary: { text: 'text-accent-tertiary', bg: 'bg-accent-tertiary/10', ring: 'ring-accent-tertiary/30', glow: 'rgba(255,255,255,0.12)' },
 };

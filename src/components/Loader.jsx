@@ -20,7 +20,7 @@ export default function Loader() {
           transition={{ duration: 0.95, ease: [0.65, 0, 0.35, 1] }}
         />
         <motion.p
-          className="mt-3 text-emerald-400"
+          className="mt-3 text-slate-300"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9 }}
