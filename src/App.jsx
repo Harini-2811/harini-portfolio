@@ -5,7 +5,6 @@ import useScrollSpy from './hooks/useScrollSpy.js';
 import Loader from './components/Loader.jsx';
 import CodeBackground from './components/CodeBackground.jsx';
 import CursorGlow from './components/CursorGlow.jsx';
-import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './sections/Home.jsx';
 import About from './sections/About.jsx';
@@ -40,7 +39,6 @@ export default function App() {
 
         <CodeBackground />
         <CursorGlow />
-        <Navbar />
 
         <main id="main" className="relative z-10">
           <Home />

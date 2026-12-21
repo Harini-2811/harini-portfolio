@@ -87,11 +87,11 @@ function Portrait() {
             style={{ z: 45 }}
           >
             <div className="min-w-0">
-              <p className="font-display text-lg font-semibold leading-tight text-white">{profile.name}</p>
+              <p className="font-display text-lg font-semibold leading-tight text-white">Open to work</p>
             </div>
             <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-accent-primary" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-primary" />
+              <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-emerald-400" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
             </span>
           </motion.div>
         </motion.div>
@@ -131,12 +131,6 @@ export default function Home() {
                 {typed}
                 <span className="ml-0.5 inline-block h-5 w-[2px] translate-y-1 animate-caret bg-accent-primary" />
               </span>
-            </motion.p>
-            <motion.p {...item(0.45)} className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              {/* "2nd" is shown with the "nd" raised */}
-              {profile.subtext.split(/(\d+)(st|nd|rd|th)\b/).map((part, i) =>
-                i % 3 === 2 ? <sup key={i} className="text-[0.65em]">{part}</sup> : part,
-              )}
             </motion.p>
 
             <motion.figure
