@@ -53,7 +53,7 @@ function Portrait() {
         {/* soft light behind the photo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-[22%] bg-[radial-gradient(closest-side,rgba(108,203,255,0.26),transparent)]"
+          className="pointer-events-none absolute -inset-[22%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.10),transparent)]"
         />
         <motion.div className="relative h-full w-full" style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}>
           {/* two tilted outlines, swaying slowly in opposite directions */}
@@ -89,7 +89,7 @@ function Portrait() {
           >
             <div className="min-w-0">
               <p className="font-display text-lg font-semibold leading-tight text-white">{profile.name}</p>
-              <p className="mt-1 text-xs font-semibold leading-snug text-accent-primary [text-shadow:0_0_14px_rgba(108,203,255,0.6)] sm:text-sm">
+              <p className="mt-1 text-xs font-semibold leading-snug text-accent-primary [text-shadow:0_0_14px_rgba(255,255,255,0.35)] sm:text-sm">
                 {profile.roles[0]}
               </p>
             </div>
@@ -108,7 +108,7 @@ function Portrait() {
           onClick={startTour}
           className="chip gap-2 px-4 py-2 text-sm text-slate-200 transition hover:border-accent-primary/50 hover:text-white"
         >
-          <Sparkles className="h-4 w-4 text-accent-primary" />
+          <Sparkles className="h-4 w-4" color="#FBBF24" />
           Show me around
         </button>
       </motion.div>
@@ -165,10 +165,10 @@ export default function Home() {
                 View Projects
               </button>
               <a href={links.resume} target="_blank" rel="noreferrer" className="btn btn-ghost" {...hoverProps('resume')}>
-                <FileText className="h-4 w-4" /> View Resume
+                <FileText className="h-4 w-4" color="#F87171" /> View Resume
               </a>
               <button type="button" className="btn btn-ghost" onClick={() => scrollToSection('contact')} {...hoverProps('contact')}>
-                <Send className="h-4 w-4" /> Contact Me
+                <Send className="h-4 w-4" color="#60A5FA" /> Contact Me
               </button>
             </motion.div>
 

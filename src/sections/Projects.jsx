@@ -198,12 +198,12 @@ export default function Projects() {
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{p.summary}</p>
                     <ul className="mt-4 flex flex-wrap gap-1.5">
                       {p.tech.map((t) => (
-                        <li key={t} className="rounded-md border border-ink-700 bg-ink-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">{t}</li>
+                        <li key={t} className="rounded-md border border-white/25 bg-[#0A0A0B] px-2 py-0.5 font-mono text-[11px] text-slate-100">{t}</li>
                       ))}
                     </ul>
                     <div className="mt-5 flex flex-wrap items-center gap-2">
                       <button type="button" onClick={() => setOpen(p)} className="btn btn-ghost px-3.5 py-2 text-xs">
-                        <FileText className="h-3.5 w-3.5" /> Case Study
+                        <FileText className="h-3.5 w-3.5" color="#F87171" /> Case Study
                       </button>
                       {p.github && (
                         <a href={p.github} target="_blank" rel="noreferrer" className="btn btn-ghost px-3.5 py-2 text-xs" aria-label={`${p.title} on GitHub`}>

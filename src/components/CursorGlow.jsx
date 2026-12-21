@@ -38,7 +38,7 @@ export default function CursorGlow() {
       style={{
         x: sx,
         y: sy,
-        background: 'radial-gradient(circle, rgba(108,203,255,0.11) 0%, rgba(108,203,255,0.04) 40%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 40%, transparent 70%)',
       }}
     />
   );

@@ -4,31 +4,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Near-black surfaces with an ocean-blue tint.
+        // Black and white: graphite surfaces, white accents.
         // Other values are tints and blends of those, for text and surface steps.
         ink: {
-          950: '#03090F', // deepest surfaces: inputs, nav, text on light buttons
-          900: '#071621', // buttons, menus
-          800: '#0B2231', // raised surfaces, chips
-          700: '#1A3C51', // hairlines
-          600: '#2F566E', // strong borders, inactive bars
+          950: '#0C0D0F', // deepest surfaces: inputs, nav, text on light buttons
+          900: '#17191C', // buttons, menus
+          800: '#202226', // raised surfaces, chips
+          700: '#32363B', // hairlines
+          600: '#484D54', // strong borders, inactive bars
+          500: '#5A6068', // borders of labels and icon boxes
         },
         accent: {
-          primary: '#6CCBFF', // links, buttons, active states
-          secondary: '#B5E3FF', // secondary labels
-          tertiary: '#93D8FF', // rare tertiary marks
+          primary: '#FFFFFF', // white: links, buttons, active states
+          secondary: '#FFFFFF', // white: secondary labels
+          tertiary: '#F1F3F5', // soft white: rare tertiary marks
         },
         slate: {
-          100: '#F2F5F7',
-          200: '#E6EAEE',
-          300: '#E6EAEE',
-          400: '#B4BDC6',
+          100: '#FFFFFF',
+          200: '#F7F8F9',
+          300: '#F1F3F5',
+          400: '#D6DBE0',
           500: '#8C96A0',
         },
-      },
-      // Labels and icons are silver; blue stays for glows, lines and buttons
-      textColor: {
-        accent: { primary: '#D5DCE3', secondary: '#D5DCE3', tertiary: '#D5DCE3' },
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'Poppins', 'system-ui', 'sans-serif'],

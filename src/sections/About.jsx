@@ -22,8 +22,8 @@ export default function About() {
 
             <Reveal delay={0.1}>
               <div className="flex items-start gap-4 glass rounded-2xl p-5">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-primary">
-                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white">
+                  <GraduationCap className="h-5 w-5" color="#60A5FA" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <p className="font-display font-semibold text-white">{profile.education.college}</p>

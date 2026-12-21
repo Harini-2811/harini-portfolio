@@ -47,13 +47,13 @@ export default function Certificates() {
 
                 <div className="flex flex-1 flex-col p-6">
                   <p className="flex items-center gap-1.5 text-sm font-medium text-accent-secondary">
-                    <Award className="h-4 w-4" aria-hidden="true" /> {c.issuer}
+                    <Award className="h-4 w-4" color="#FBBF24" aria-hidden="true" /> {c.issuer}
                   </p>
                   <h3 className="mt-2 text-lg font-semibold leading-snug">{c.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{c.description}</p>
                   <div className="mt-5 flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" /> {c.date}
+                      <Calendar className="h-3.5 w-3.5" color="#A78BFA" aria-hidden="true" /> {c.date}
                     </span>
                     <button type="button" onClick={() => setOpen(c)} className="text-sm font-medium text-accent-secondary hover:underline">
                       View certificate

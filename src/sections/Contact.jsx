@@ -94,7 +94,7 @@ export default function Contact() {
                     rel="noreferrer"
                     className="glass group flex items-center gap-4 rounded-2xl p-4 transition hover:border-accent-primary/50"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-primary transition group-hover:scale-110">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white transition group-hover:scale-110">
                       <BrandIcon id={s.id} />
                     </span>
                     <span className="min-w-0">
@@ -119,7 +119,7 @@ export default function Contact() {
                   role="status"
                 >
                   <motion.span
-                    className="grid h-20 w-20 place-items-center rounded-full bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/40"
+                    className="grid h-20 w-20 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/40"
                     initial={{ scale: 0, rotate: -90 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 260, damping: 14 }}

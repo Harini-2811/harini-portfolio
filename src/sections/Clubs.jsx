@@ -22,8 +22,8 @@ export default function Clubs() {
 
                 <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl sm:h-16 sm:w-16 border border-ink-600 bg-ink-800 text-accent-primary">
-                      <Users className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl sm:h-16 sm:w-16 border border-white/30 bg-[#0A0A0B] text-white">
+                      <Users className="h-7 w-7 sm:h-8 sm:w-8" color="#F472B6" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                       <h3 className="break-words font-mono text-xl font-semibold tracking-wide sm:text-3xl sm:tracking-wider">{club.name}</h3>
@@ -32,7 +32,7 @@ export default function Clubs() {
                   </div>
 
                   {club.active && (
-                    <span className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-sm font-medium text-emerald-300 sm:self-center">
+                    <span className="inline-flex items-center gap-2 self-start rounded-full border border-white/25 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-white sm:self-center">
                       <span className="relative flex h-2.5 w-2.5">
                         <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-emerald-400" />
                         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
@@ -44,7 +44,7 @@ export default function Clubs() {
 
                 <div className="relative mt-7 flex flex-wrap items-center gap-3 border-t border-ink-700 pt-6">
                   <span className="chip text-accent-secondary">
-                    <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Code2 className="h-3.5 w-3.5" color="#4ADE80" aria-hidden="true" />
                     {club.team}
                   </span>
                   <p className="text-sm text-slate-300">{club.description}</p>

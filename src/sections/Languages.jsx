@@ -22,8 +22,8 @@ export default function Languages() {
               className="glass card-hover rounded-2xl p-6"
             >
               <div className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-primary">
-                  <LanguagesIcon className="h-6 w-6" aria-hidden="true" />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white">
+                  <LanguagesIcon className="h-6 w-6" color="#22D3EE" aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="text-xl font-semibold">{lang.name}</h3>

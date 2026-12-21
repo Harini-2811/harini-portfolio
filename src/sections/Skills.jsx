@@ -4,7 +4,7 @@ import SectionHeading from '../components/SectionHeading.jsx';
 import { BrandIcon, Icon } from '../components/Icons.jsx';
 import skills from '../data/skills.json';
 
-// Small coloured glyphs for each technology (kept local: no extra icon downloads)
+// Small glyphs in each technology's own colour (kept local: no extra icon downloads)
 const TECH = {
   Java: { glyph: 'J', color: '#F89820' },
   Python: { glyph: 'Py', color: '#FFD43B' },
@@ -15,15 +15,20 @@ const TECH = {
   CSS: { glyph: '{}', color: '#5B8DF6' },
   React: { glyph: '⚛', color: '#61DAFB' },
   'Node.js': { glyph: 'N', color: '#5FA04E' },
-  'Express.js': { glyph: 'Ex', color: '#DAE7EF' },
+  'Express.js': { glyph: 'Ex', color: '#FFFFFF' },
   'REST API': { glyph: 'API', color: '#6CCBFF' },
   MySQL: { glyph: 'SQL', color: '#6FA6CF' },
   Git: { glyph: 'git', color: '#F05032' },
 };
-const SOFT = { Teamwork: Users, Communication: MessageCircle, 'Problem-Solving': Puzzle, Presentation };
+const SOFT = {
+  Teamwork: { C: Users, color: '#F472B6' },
+  Communication: { C: MessageCircle, color: '#60A5FA' },
+  'Problem-Solving': { C: Puzzle, color: '#A78BFA' },
+  Presentation: { C: Presentation, color: '#FBBF24' },
+};
 
 function SkillGlyph({ name }) {
-  const base = 'grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-950 font-mono text-[11px] font-bold';
+  const base = 'grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#1C1D20] font-mono text-[11px] font-bold';
   if (name === 'GitHub') {
     return (
       <span className={`${base} text-white`}>
@@ -32,14 +37,14 @@ function SkillGlyph({ name }) {
     );
   }
   if (SOFT[name]) {
-    const C = SOFT[name];
+    const { C, color } = SOFT[name];
     return (
-      <span className={`${base} text-accent-tertiary`}>
-        <C className="h-4 w-4" aria-hidden="true" />
+      <span className={base}>
+        <C className="h-4 w-4" color={color} aria-hidden="true" />
       </span>
     );
   }
-  const t = TECH[name] ?? { glyph: name[0], color: '#6CCBFF' };
+  const t = TECH[name] ?? { glyph: name[0], color: '#FFFFFF' };
   return (
     <span className={base} style={{ color: t.color }} aria-hidden="true">
       {t.glyph}
@@ -99,7 +104,7 @@ export default function Skills() {
               className="glass card-hover rounded-2xl p-6"
             >
               <h3 className="flex items-center gap-3 text-base font-semibold">
-                <span className="grid h-9 w-9 place-items-center rounded-lg border border-ink-600 bg-ink-800 text-accent-primary">
+                <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/30 bg-[#0A0A0B] text-white">
                   <Icon name={group.icon} className="h-[18px] w-[18px]" />
                 </span>
                 {group.category}
@@ -108,7 +113,7 @@ export default function Skills() {
                 {group.skills.map((name) => (
                   <li
                     key={name}
-                    className="flex items-center gap-2 rounded-xl border border-ink-700 bg-ink-950/70 py-1 pl-1 pr-3 text-sm text-slate-200 transition hover:border-accent-primary/40 "
+                    className="flex items-center gap-2 rounded-xl border border-white/25 bg-[#0A0A0B] py-1 pl-1 pr-3 text-sm font-medium text-white transition hover:border-accent-primary/50"
                   >
                     <SkillGlyph name={name} />
                     {name}

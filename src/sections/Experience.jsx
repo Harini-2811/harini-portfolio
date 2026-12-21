@@ -8,7 +8,7 @@ import experience from '../data/experience.json';
 function DateChip({ item, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs text-accent-primary sm:text-sm ${className}`}>
-      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+      <Calendar className="h-3.5 w-3.5" color="#A78BFA" aria-hidden="true" />
       <time>{item.start}</time> – <time>{item.end}</time>
     </span>
   );
@@ -27,7 +27,7 @@ function CertificateLink({ cert, onOpen }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-start gap-1.5 text-sm font-semibold leading-snug text-white">
-          <FileCheck2 className="mt-px h-4 w-4 shrink-0 text-accent-primary" aria-hidden="true" />
+          <FileCheck2 className="mt-px h-4 w-4 shrink-0" color="#34D399" aria-hidden="true" />
           {cert.label}
         </span>
         <span className="mt-0.5 block text-xs leading-snug text-slate-400">{cert.issuer}</span>
@@ -73,7 +73,7 @@ export default function Experience() {
             style={{ top: tipTop, opacity: tipOpacity }}
           >
             <span className="absolute -left-px bottom-0 h-20 w-[2px] bg-gradient-to-t from-white to-transparent" />
-            <span className="absolute -left-4 -top-4 h-8 w-8 rounded-full bg-[radial-gradient(closest-side,rgba(181,227,255,0.55),transparent)]" />
+            <span className="absolute -left-4 -top-4 h-8 w-8 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.5),transparent)]" />
             {SPARKS.map((s) => (
               <svg
                 key={s.delay}
