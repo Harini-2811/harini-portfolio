@@ -70,7 +70,7 @@ function Portrait() {
 
           {/* status tag, centred on the bottom edge of the photo */}
           <motion.div
-            className="absolute -bottom-5 left-1/2 flex items-center gap-2 whitespace-nowrap rounded-lg border-2 border-accent-primary bg-accent-primary px-4 py-2 font-sans text-[14px] font-bold text-ink-900 shadow-[4px_4px_0_#525E66]"
+            className="absolute -bottom-5 left-1/2 flex items-center gap-2 whitespace-nowrap rounded-lg border-2 border-accent-primary bg-accent-primary px-4 py-2 font-sans text-[14px] font-bold text-ink-900 shadow-[4px_4px_0_#484F58]"
             style={{ x: '-50%', z: 45 }}
           >
             <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
