@@ -187,8 +187,9 @@ export default function Projects() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.35 }}
+                className="[perspective:900px]"
               >
-                <article className="glass card-hover group flex h-full flex-col overflow-hidden rounded-2xl">
+                <article className="glass box3d tilt3d group flex h-full flex-col overflow-hidden rounded-2xl">
                   <div className="aspect-video overflow-hidden">
                     <Thumbnail project={p} className="transition duration-500 group-hover:scale-105" />
                   </div>

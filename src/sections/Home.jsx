@@ -1,5 +1,5 @@
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { FileText, Send, Sparkles } from 'lucide-react';
+import { FileText, Send } from 'lucide-react';
 import { BrandIcon } from '../components/Icons.jsx';
 import useTyping from '../hooks/useTyping.js';
 import { scrollToSection, useSite } from '../context/SiteContext.jsx';
@@ -17,7 +17,6 @@ const TILT = 11; // max degrees the photo card leans
 
 /** Photo card that leans toward the mouse, with its layers at different depths. */
 function Portrait() {
-  const { startTour } = useSite();
   const reduce = useReducedMotion();
   // Mouse position over the card, from -0.5 to 0.5 on each axis
   const px = useMotionValue(0);
@@ -101,17 +100,6 @@ function Portrait() {
         </motion.div>
       </div>
 
-      {/* guided tour prompt */}
-      <motion.div {...item(1.1)} className="mt-12 flex justify-center">
-        <button
-          type="button"
-          onClick={startTour}
-          className="chip gap-2 px-4 py-2 text-sm text-slate-200 transition hover:border-accent-primary/50 hover:text-white"
-        >
-          <Sparkles className="h-4 w-4" color="#FBBF24" />
-          Show me around
-        </button>
-      </motion.div>
     </div>
   );
 }

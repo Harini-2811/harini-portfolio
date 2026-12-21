@@ -16,6 +16,14 @@ export default function CursorGlow() {
 
   useEffect(() => {
     if (!enabled) return;
+    let tilted = null;
+    const untilt = () => {
+      if (!tilted) return;
+      tilted.style.setProperty('--rx', '0deg');
+      tilted.style.setProperty('--ry', '0deg');
+      tilted.classList.remove('is-tilted');
+      tilted = null;
+    };
     const move = (e) => {
       x.set(e.clientX - 260);
       y.set(e.clientY - 260);
@@ -25,9 +33,26 @@ export default function CursorGlow() {
         card.style.setProperty('--mx', `${e.clientX - r.left}px`);
         card.style.setProperty('--my', `${e.clientY - r.top}px`);
       }
+      // 3D cards lean toward the mouse, up to 6 degrees
+      const tilt = card?.classList.contains('tilt3d') ? card : null;
+      if (tilt !== tilted) untilt();
+      if (tilt) {
+        const r = tilt.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.setProperty('--rx', `${(-py * 12).toFixed(2)}deg`);
+        tilt.style.setProperty('--ry', `${(px * 12).toFixed(2)}deg`);
+        tilt.classList.add('is-tilted');
+        tilted = tilt;
+      }
     };
     window.addEventListener('pointermove', move, { passive: true });
-    return () => window.removeEventListener('pointermove', move);
+    document.addEventListener('pointerleave', untilt);
+    return () => {
+      untilt();
+      window.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', untilt);
+    };
   }, [enabled, x, y]);
 
   if (!enabled) return null;

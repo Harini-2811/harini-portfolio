@@ -1,5 +1,5 @@
 import {
-  Award, Code2, Database, GitBranch, LayoutTemplate, Mail, Medal, Rocket, Server, Trophy, Users,
+  Award, BrainCircuit, Code2, Database, GitBranch, LayoutTemplate, Mail, Medal, Rocket, Server, Trophy, Users,
 } from 'lucide-react';
 
 const brand = {
@@ -34,6 +34,7 @@ const lucide = {
   database: Database,
   git: GitBranch,
   users: Users,
+  brain: BrainCircuit,
 };
 
 // A fitting colour for each symbol: gold trophy, rocket flame, LeetCode orange, Git red...
@@ -48,6 +49,7 @@ export const ICON_COLOR = {
   database: '#5B9BD5',
   git: '#F05032',
   users: '#F472B6',
+  brain: '#C084FC',
 };
 
 export function Icon({ name, className = 'h-5 w-5' }) {

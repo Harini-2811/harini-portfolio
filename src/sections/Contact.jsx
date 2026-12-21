@@ -92,7 +92,7 @@ export default function Contact() {
                     href={s.url}
                     target={s.id === 'email' ? undefined : '_blank'}
                     rel="noreferrer"
-                    className="glass group flex items-center gap-4 rounded-2xl p-4 transition hover:border-accent-primary/50"
+                    className="glass box3d tilt3d group flex items-center gap-4 rounded-2xl p-4 hover:border-accent-primary/50"
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white transition group-hover:scale-110">
                       <BrandIcon id={s.id} />
@@ -107,7 +107,7 @@ export default function Contact() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.1} className="glass relative overflow-hidden rounded-3xl p-6 sm:p-8">
+          <Reveal delay={0.1} className="glass box3d relative overflow-hidden rounded-3xl p-6 sm:p-8">
             <AnimatePresence mode="wait">
               {status === 'sent' ? (
                 <motion.div

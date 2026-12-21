@@ -7,7 +7,6 @@ import CodeBackground from './components/CodeBackground.jsx';
 import CursorGlow from './components/CursorGlow.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
-import Companion from './components/Companion.jsx';
 import Home from './sections/Home.jsx';
 import About from './sections/About.jsx';
 import Achievements from './sections/Achievements.jsx';
@@ -58,7 +57,6 @@ export default function App() {
         </main>
 
         <Footer />
-        <Companion />
       </SiteProvider>
     </MotionConfig>
   );

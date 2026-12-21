@@ -19,7 +19,7 @@ export default function Languages() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px 0px' }}
               transition={{ duration: 0.55, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="glass card-hover rounded-2xl p-6"
+              className="glass box3d card-hover rounded-2xl p-6"
             >
               <div className="flex items-center gap-4">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white">

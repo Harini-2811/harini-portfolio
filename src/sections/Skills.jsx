@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { MessageCircle, Presentation, Puzzle, Users } from 'lucide-react';
+import { Binary, Cpu, Database, MessageCircle, Network, Presentation, Puzzle, Users } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { BrandIcon, Icon } from '../components/Icons.jsx';
 import skills from '../data/skills.json';
@@ -25,6 +25,11 @@ const SOFT = {
   Communication: { C: MessageCircle, color: '#60A5FA' },
   'Problem-Solving': { C: Puzzle, color: '#A78BFA' },
   Presentation: { C: Presentation, color: '#FBBF24' },
+  // Core computer science subjects
+  'Data Structures & Algorithms': { C: Binary, color: '#34D399' },
+  'Operating Systems': { C: Cpu, color: '#A78BFA' },
+  'Computer Networks': { C: Network, color: '#22D3EE' },
+  'Database Management Systems': { C: Database, color: '#5B9BD5' },
 };
 
 function SkillGlyph({ name }) {
@@ -101,8 +106,9 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px 0px' }}
               transition={{ duration: 0.55, delay: (i % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="glass card-hover rounded-2xl p-6"
+              className="h-full [perspective:900px]"
             >
+              <div className="glass box3d tilt3d h-full rounded-2xl p-6">
               <h3 className="flex items-center gap-3 text-base font-semibold">
                 <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/30 bg-[#0A0A0B] text-white">
                   <Icon name={group.icon} className="h-[18px] w-[18px]" />
@@ -120,6 +126,7 @@ export default function Skills() {
                   </li>
                 ))}
               </ul>
+              </div>
             </motion.li>
           ))}
         </ul>

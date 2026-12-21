@@ -27,7 +27,7 @@ export default function Links() {
                 rel="noreferrer"
                 onMouseEnter={() => setHover(l.id)}
                 onMouseLeave={() => setHover(null)}
-                className="glass card-hover group flex h-full items-start gap-5 rounded-2xl p-6"
+                className="glass box3d tilt3d group flex h-full items-start gap-5 rounded-2xl p-6"
               >
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-white/30 bg-[#0A0A0B] text-white transition group-hover:scale-110">
                   <BrandIcon id={l.id} className="h-7 w-7" />

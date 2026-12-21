@@ -22,8 +22,9 @@ export default function Certificates() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px 0px' }}
               transition={{ duration: 0.55, delay: (i % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="[perspective:900px]"
             >
-              <article className="glass card-hover group flex h-full flex-col overflow-hidden rounded-2xl">
+              <article className="glass box3d tilt3d group flex h-full flex-col overflow-hidden rounded-2xl">
                 <button
                   type="button"
                   onClick={() => setOpen(c)}
