@@ -215,10 +215,10 @@ export default function CodeBackground() {
         className="absolute inset-0"
         style={{
           background: [
-            'radial-gradient(1000px 640px at 78% -8%, rgba(190, 198, 206, 0.13), transparent 66%)',
-            'radial-gradient(900px 620px at 100% 108%, rgba(150, 158, 166, 0.08), transparent 64%)',
+            'radial-gradient(1000px 640px at 78% -8%, rgba(190, 198, 206, 0.1), transparent 66%)',
+            'radial-gradient(900px 620px at 100% 108%, rgba(150, 158, 166, 0.06), transparent 64%)',
             'radial-gradient(900px 700px at -8% 100%, rgba(0, 0, 0, 0.35), transparent 66%)',
-            'linear-gradient(180deg, #18191C 0%, #121315 55%, #0C0D0F 100%)',
+            'linear-gradient(180deg, #121315 0%, #0D0E10 55%, #08090A 100%)',
           ].join(', '),
         }}
       />
