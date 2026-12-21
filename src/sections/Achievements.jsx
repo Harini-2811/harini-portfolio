@@ -41,7 +41,7 @@ function AchievementCard({ a, index, onProof }) {
         onPointerMove={onMove}
         onPointerLeave={reset}
         style={{ rotateX: srx, rotateY: sry, '--glow': c.glow }}
-        className="glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-shadow duration-300 hover:border-accent-primary/40 hover:shadow-[0_20px_50px_-24px_var(--glow)]"
+        className="glass box3d group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-shadow duration-300 hover:border-accent-primary/40"
       >
         <div className="flex items-start justify-between gap-4">
           <span className={`grid h-12 w-12 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white`}>

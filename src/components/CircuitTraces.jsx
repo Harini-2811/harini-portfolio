@@ -3,8 +3,8 @@ import { useReducedMotion } from 'framer-motion';
 import { clearContent, contentRects } from './contentRects.js';
 
 const STEP = 28; // circuit grid, px
-const LINE = 'rgba(205,211,217,0.11)';
-const PAD = 'rgba(215,221,227,0.2)';
+const LINE = 'rgba(205,211,217,0.26)';
+const PAD = 'rgba(215,221,227,0.42)';
 const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
 
 /** Faint circuit-board traces with small pulses of light running along them, kept clear of content. */
@@ -112,7 +112,7 @@ export default function CircuitTraces() {
       }
       // pads at the ends, like solder points
       bctx.strokeStyle = PAD;
-      bctx.fillStyle = 'rgba(18,19,21,1)';
+      bctx.fillStyle = 'rgba(0,0,0,1)';
       for (const t of traces) {
         for (const [x, y] of [t.pts[0], t.pts[t.pts.length - 1]]) {
           bctx.beginPath();

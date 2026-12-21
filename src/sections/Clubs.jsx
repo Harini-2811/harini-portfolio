@@ -18,7 +18,7 @@ export default function Clubs() {
               viewport={{ once: true, margin: '-60px 0px' }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <article className="glass card-hover relative overflow-hidden rounded-3xl p-6 sm:p-9">
+              <article className="glass box3d tilt3d relative overflow-hidden rounded-3xl p-6 sm:p-9">
 
                 <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-4 sm:gap-5">

@@ -21,7 +21,7 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="flex items-start gap-4 glass rounded-2xl p-5">
+              <div className="glass box3d tilt3d flex items-start gap-4 rounded-2xl p-5">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/30 bg-[#0A0A0B] text-white">
                   <GraduationCap className="h-5 w-5" color="#60A5FA" aria-hidden="true" />
                 </span>
@@ -45,7 +45,7 @@ export default function About() {
 
         <dl className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {profile.aboutStats.map((s, i) => (
-            <Reveal key={s.label} delay={0.08 * i} className="glass card-hover rounded-2xl p-5 sm:p-6">
+            <Reveal key={s.label} delay={0.08 * i} className="glass box3d card-hover rounded-2xl p-5 sm:p-6">
               <dt className="sr-only">{s.label}</dt>
               <dd className="font-display text-3xl font-bold text-white sm:text-4xl">
                 <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />

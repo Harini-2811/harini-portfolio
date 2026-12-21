@@ -95,7 +95,7 @@ export default function Experience() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: '-80px 0px' }}
                   transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="glass card-hover col-start-2 row-start-1 rounded-2xl p-6 md:col-start-1 md:mr-6"
+                  className="glass box3d card-hover col-start-2 row-start-1 rounded-2xl p-6 md:col-start-1 md:mr-6"
                 >
                   {/* on mobile the date sits on the right of the card header */}
                   <div className="mb-3 flex justify-end md:hidden">
