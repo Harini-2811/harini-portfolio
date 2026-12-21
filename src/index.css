@@ -209,8 +209,8 @@
 /* Base colour under the fixed gradient layer (also shows behind the loader) */
 body { background: #000000; }
 
-/* Circuit traces fade out toward the edges of the screen */
-.circuit {
+/* The background pattern fades slightly toward the edges of the screen */
+.bg-pattern {
   -webkit-mask-image: radial-gradient(ellipse 95% 85% at 55% 30%, #000 40%, rgba(0,0,0,0.35) 100%);
   mask-image: radial-gradient(ellipse 95% 85% at 55% 30%, #000 40%, rgba(0,0,0,0.35) 100%);
 }
