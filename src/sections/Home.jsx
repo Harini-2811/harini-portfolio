@@ -64,7 +64,7 @@ function Portrait() {
               fetchpriority="high"
               decoding="async"
               className="h-full w-full object-cover"
-              style={{ filter: 'brightness(1.12) contrast(1.06) saturate(1.08)' }}
+              style={{ filter: 'brightness(1.04) contrast(1.05) saturate(1.05)' }}
             />
           </div>
 
