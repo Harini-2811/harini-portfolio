@@ -57,7 +57,7 @@ function Portrait() {
 
           <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] bg-ink-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-2 ring-accent-primary">
             <img
-              src="/images/harini-portrait-v6.webp"
+              src="/images/harini-portrait-v7.webp"
               alt="Portrait of Harini V in a black blazer"
               width="800"
               height="1000"
