@@ -57,14 +57,14 @@ function Portrait() {
 
           <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] bg-ink-900 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-2 ring-accent-primary">
             <img
-              src="/images/harini-portrait-v2.webp"
+              src="/images/harini-portrait-v3.webp"
               alt="Portrait of Harini V in a black blazer"
               width="800"
               height="1000"
               fetchpriority="high"
               decoding="async"
               className="h-full w-full object-cover"
-              style={{ filter: 'brightness(1.04) contrast(1.05) saturate(1.05)' }}
+              style={{ filter: 'brightness(1.12) contrast(1.06) saturate(1.08)' }}
             />
           </div>
 
