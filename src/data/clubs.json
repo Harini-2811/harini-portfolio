@@ -1,10 +1,20 @@
 [
   {
+    "id": "gsa",
+    "name": "Google Student Ambassador",
+    "status": "Currently an ambassador",
+    "active": true,
+    "team": "Volunteering",
+    "icon": "badge",
+    "description": "Representing Google's student ambassador program on my campus."
+  },
+  {
     "id": "fabric",
     "name": "F.A.B.R.I.C",
     "status": "Currently a member",
     "active": true,
     "team": "Development Team",
-    "description": "Part of the club's Development Team."
+    "description": "Part of the club's Development Team.",
+    "icon": "users"
   }
 ]

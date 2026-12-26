@@ -4,34 +4,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Black page; navy #11212D and silver #CCD0CF from the palette for everything on it.
-        // Every other step is a flat mix of those two (no gradients anywhere).
-        white: '#CCD0CF', // silver: headings and strong text
+        // Charcoal and cream theme: near-black page, cream type, condensed display titles.
+        white: '#EFE6D6', // headings and strong text: warm cream
         ink: {
-          950: '#000000', // page: pure black
-          900: '#0D1117', // every box: dark blue-charcoal, sits cleanly on black
-          800: '#0D1117', // every box: same navy, so all boxes match
-          700: '#21262D', // hairlines             (navy + 14% silver)
-          600: '#30363D', // borders               (navy + 22% silver)
-          500: '#484F58', // borders of labels     (navy + 35% silver)
+          950: '#121212', // page: charcoal black
+          900: '#1B1A19', // cards, buttons, menus
+          800: '#1B1A19', // same as cards, so every box matches
+          700: '#252422', // hairlines
+          600: '#2F2D2A', // borders
+          500: '#403D38', // borders of labels and icon boxes
         },
         accent: {
-          primary: '#CCD0CF', // silver: links, buttons, active states
-          secondary: '#B3B9B9', // silver, a touch softer: secondary labels
-          tertiary: '#484F58',
+          primary: '#EADBC3', // cream: main buttons, active states
+          secondary: '#A39C90', // warm grey: secondary labels
+          tertiary: '#403D38',
+          green: '#EADBC3', // the small highlight colour (kept under this name so every use follows the theme)
         },
         slate: {
-          100: '#CCD0CF',
-          200: '#CCD0CF',
-          300: '#C1C6C6', // body text
-          400: '#A3AAAB', // muted text
-          500: '#818A8E',
+          100: '#EFE6D6',
+          200: '#DDD4C4',
+          300: '#C6BEB1', // body text
+          400: '#938C81', // muted text
+          500: '#6E6961',
         },
       },
       fontFamily: {
-        display: ['Sora', 'system-ui', 'sans-serif'], // titles and subtitles
-        sans: ['Manrope', 'system-ui', 'sans-serif'], // all content, menu and logo
-        mono: ['Manrope', 'system-ui', 'sans-serif'], // same as content, so every label matches
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'], // titles: tall, narrow and tight
+        sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'], // all text, normal width
+        mono: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         'ping-soft': {

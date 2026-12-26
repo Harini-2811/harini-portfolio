@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Loader2, Send } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Uncover from '../components/Uncover.jsx';
 import { BrandIcon, ICON_COLOR } from '../components/Icons.jsx';
 import profile from '../data/profile.json';
 import links from '../data/links.json';
@@ -86,15 +87,15 @@ export default function Contact() {
           <Reveal>
             <p className="max-w-md text-lg leading-relaxed text-slate-300">{profile.contactStatement}</p>
             <ul className="mt-8 space-y-3">
-              {links.socials.filter((s) => links.contactSection.includes(s.id)).map((s) => (
-                <li key={s.id}>
+              {links.socials.filter((s) => links.contactSection.includes(s.id)).map((s, i) => (
+                <Uncover as="li" key={s.id} delay={0.1 + i * 0.12}>
                   <a
                     href={s.url}
                     target={s.id === 'email' ? undefined : '_blank'}
                     rel="noreferrer"
-                    className="glass box3d tilt3d group flex items-center gap-4 rounded-2xl p-4 hover:border-accent-primary/50"
+                    className="tile-card group flex items-center gap-4 px-4 py-4"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-500 bg-ink-900 text-white transition group-hover:scale-110">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-white/10 bg-ink-950 text-white transition group-hover:scale-105">
                       <BrandIcon id={s.id} />
                     </span>
                     <span className="min-w-0">
@@ -102,12 +103,13 @@ export default function Contact() {
                       <span className="block font-medium text-white [overflow-wrap:anywhere]">{s.handle}</span>
                     </span>
                   </a>
-                </li>
+                </Uncover>
               ))}
             </ul>
           </Reveal>
 
-          <Reveal delay={0.1} className="glass box3d relative overflow-hidden rounded-3xl p-6 sm:p-8">
+          <Uncover delay={0.15}>
+          <div className="tile-card tile-card-still relative overflow-hidden p-6 sm:p-8">
             <AnimatePresence mode="wait">
               {status === 'sent' ? (
                 <motion.div
@@ -119,7 +121,7 @@ export default function Contact() {
                   role="status"
                 >
                   <motion.span
-                    className="grid h-20 w-20 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/40"
+                    className="grid h-20 w-20 place-items-center rounded-[16px] bg-white/10 text-white ring-1 ring-white/40"
                     initial={{ scale: 0, rotate: -90 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 260, damping: 14 }}
@@ -128,18 +130,18 @@ export default function Contact() {
                   </motion.span>
                   <h3 className="mt-6 text-2xl font-bold">Message sent</h3>
                   <p className="mt-2 max-w-xs text-slate-400">Thank you for reaching out. I'll reply to your email soon.</p>
-                  <button type="button" onClick={() => setStatus('idle')} className="btn btn-ghost mt-6">
+                  <button type="button" onClick={() => setStatus('idle')} className="btn-tile mt-6 inline-flex items-center gap-2 border border-white/15 bg-ink-950 px-4 py-2.5 text-sm font-semibold text-accent-primary">
                     Send another message
                   </button>
                 </motion.div>
               ) : (
                 <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field id="name" label="Name" value={values.name} onChange={update} error={errors.name} autoComplete="name" />
-                    <Field id="email" label="Email" type="email" value={values.email} onChange={update} error={errors.email} autoComplete="email" />
+                    <Field id="name" label="Your Name" placeholder="Enter your full name" value={values.name} onChange={update} error={errors.name} autoComplete="name" />
+                    <Field id="email" label="Your Email" type="email" placeholder="name@example.com" value={values.email} onChange={update} error={errors.email} autoComplete="email" />
                   </div>
-                  <Field id="subject" label="Subject" value={values.subject} onChange={update} error={errors.subject} />
-                  <Field id="message" label="Message" textarea value={values.message} onChange={update} error={errors.message} />
+                  <Field id="subject" label="Your Subject" placeholder="e.g. Internship opportunity, project collaboration" value={values.subject} onChange={update} error={errors.subject} />
+                  <Field id="message" label="Your Message" textarea placeholder="Hi Harini, I'd like to talk to you about…" value={values.message} onChange={update} error={errors.message} />
                   {/* honeypot field: hidden from people, catches spam bots */}
                   <input type="text" name="_gotcha" value={values._gotcha} onChange={update} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
@@ -150,14 +152,15 @@ export default function Contact() {
                     </p>
                   )}
 
-                  <button type="submit" disabled={status === 'sending'} className="btn btn-primary w-full sm:w-auto">
+                  <button type="submit" disabled={status === 'sending'} className="btn btn-primary btn-tile w-full sm:w-auto">
                     {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" color={ICON_COLOR.send} />}
                     {status === 'sending' ? 'Sending…' : 'Send message'}
                   </button>
                 </motion.form>
               )}
             </AnimatePresence>
-          </Reveal>
+          </div>
+          </Uncover>
         </div>
       </div>
     </section>

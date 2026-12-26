@@ -25,14 +25,14 @@ export const ICON_COLOR = {
   award: '#C084FC', // purple ribbon
   rocket: '#FB923C', // flame orange
   // skills
-  code: '#4ADE80', // terminal green
+  code: '#E9B872', // warm gold
   layout: '#E34F26', // HTML orange
   server: '#5FA04E', // Node green
   database: '#5B9BD5', // database blue
   git: '#F05032', // Git red
   users: '#F472B6', // people pink
   brain: '#E879F9', // AI magenta
-  binary: '#34D399',
+  binary: '#D4A373',
   cpu: '#F97316',
   network: '#22D3EE',
   message: '#60A5FA',
@@ -41,17 +41,18 @@ export const ICON_COLOR = {
   // general
   calendar: '#A78BFA', // violet
   file: '#F87171', // resume / case study, PDF red
-  folder: '#B45309', // deep amber: shows on the silver button
+  folder: '#C084FC', // purple: clearly different from the red resume icon
   send: '#60A5FA', // message blue
   graduation: '#38BDF8', // sky blue
   languages: '#22D3EE', // cyan
-  certificate: '#34D399', // verified green
-  image: '#2DD4BF', // proof photos, teal
+  certificate: '#E0C097', // verified sand
+  image: '#EADBC3', // proof photos, teal
   link: '#2563EB', // outbound links, blue: shows on navy boxes and silver buttons
   layers: '#818CF8', // full stack, indigo
   globe: '#38BDF8', // web, sky blue
   sparkles: '#FDE047', // other, yellow
-  check: '#4ADE80', // success green
+  music: '#FB7185', // music, rose
+  check: '#EADBC3', // success cream
   arrowUp: '#CCD0CF',
   expand: '#CCD0CF',
 };

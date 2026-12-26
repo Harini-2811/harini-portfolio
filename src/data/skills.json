@@ -1,5 +1,5 @@
 [
-  { "category": "Programming Languages", "icon": "code", "skills": ["Java", "Python", "C++", "C"] },
+  { "category": "Languages & Libraries", "icon": "code", "skills": ["Java", "Python", "C++", "C", "NumPy", "Pandas", "Matplotlib"] },
   { "category": "Frontend", "icon": "layout", "skills": ["HTML", "CSS", "JavaScript", "React"] },
   { "category": "Backend", "icon": "server", "skills": ["Node.js", "Express.js", "REST API"] },
   { "category": "Database & Tools", "icon": "database", "skills": ["MySQL", "Git", "GitHub"] },

@@ -10,18 +10,18 @@
   ],
   "quote": "You can't add days to your life, but you can add life to your days, and I intend to make every day count.",
   "about": {
-    "lead": "Every story needs a hero. Mine has a laptop, a notebook, and a semicolon missing somewhere on line 47.",
-    "intro": "Hi, I'm Harini V, a **second-year Computer Science** student building **AI-integrated full stack apps**. I don't wait until I know everything. I **start building**, and the learning catches up.",
+    "lead": "Once upon a time, a girl wrote her first line of code. It didn't work. Neither did the next fifty. She's still surviving, one bug at a time.",
+    "intro": "Hi, I'm Harini V, a second-year Computer Science student building AI-integrated full stack apps. I don't wait until I know everything. I start building, and the learning catches up.",
+    "outro": "Music is the one background process I never kill. When my thoughts refuse to compile, I journal, write a poem, or sketch. Poetry taught me every word counts, sketching taught me patience, and programming taught me one missing bracket can ruin a perfectly good evening.",
+    "closing": "My philosophy is simple: make every day count.",
     "highlights": [
-      "I walked into open source with **43,000+** other people and came out ranked **#536** at **GSSoC 2026**, in the **top 2%**.",
-      "At the **ORION AI** hackathon, I built an **illegal dumping hotspot predictor**. Yes, I talked trash in front of judges. They gave me **1st prize**.",
-      "My longest relationship? **400+ LeetCode problems**. Some took minutes, some took my peace of mind. All of them taught me **not to quit**."
-    ],
-    "outro": "**Music** is the one background process I never kill. When my thoughts refuse to compile, I **journal**, write a **poem**, or **sketch**. Poetry taught me every word counts, sketching taught me patience, and programming taught me one missing bracket can ruin a perfectly good evening.",
-    "closing": "My philosophy is simple: **make every day count**."
+      "I walked into open source with 43,000+ other people and came out ranked #536 at GSSoC 2026, in the top 2%.",
+      "At the ORION AI hackathon, I built an illegal dumping hotspot predictor. Yes, I talked trash in front of judges. They gave me 1st prize.",
+      "My longest relationship? 400+ LeetCode problems. Some took minutes, some took my peace of mind. All of them taught me not to quit."
+    ]
   },
   "aboutStats": [
-     {
+    {
       "value": 536,
       "prefix": "#",
       "label": "GSSoC 2026 rank, top 2%"
@@ -49,7 +49,7 @@
       "about": "Here's a little about me and what drives me.",
       "achievements": "A few milestones I'm really proud of! 🏆",
       "experience": "This is where I've shipped real work.",
-      "clubs": "My club family: F.A.B.R.I.C's Development Team!",
+      "clubs": "Google Student Ambassador, and part of F.A.B.R.I.C's Development Team!",
       "skills": "The tools in my toolkit 🛠️",
       "projects": "Things I've built. Open a card for the full story!",
       "certificates": "Courses I've completed to keep levelling up 📜",

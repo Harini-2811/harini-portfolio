@@ -10,7 +10,8 @@ export default function CountUp({ value, prefix = '', suffix = '', decimals = 0,
 
   useEffect(() => {
     if (!inView) return;
-    if (reduce) {
+    // nothing to count for tiny numbers (and "0st Prize" would read oddly)
+    if (reduce || value <= 1) {
       setCurrent(value);
       return;
     }

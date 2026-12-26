@@ -3,8 +3,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrainCircuit, ExternalLink, FileText, Globe, Layers, Sparkles, X } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
+import Uncover from '../components/Uncover.jsx';
 import { BrandIcon, ICON_COLOR } from '../components/Icons.jsx';
 import projects from '../data/projects.json';
+
+// small dark 3D tile button, the same as "View proof" in Achievements
+const TILE_BTN = 'btn-tile inline-flex items-center gap-2 border border-white/15 bg-ink-950 px-3.5 py-2 text-[13px] font-semibold text-accent-primary';
 
 const FILTERS = ['All', 'AI/ML', 'Full Stack', 'Web', 'Other'];
 const SNIPPET = {
@@ -157,7 +161,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section-pad relative">
       <div className="container-page">
-        <SectionHeading title="Projects" subtitle="What I've built, and how I built it." />
+        <SectionHeading title="Projects" />
 
         <div role="group" aria-label="Filter projects by category" className="mb-10 flex flex-wrap gap-2">
           {FILTERS.map((f) => (
@@ -166,12 +170,16 @@ export default function Projects() {
               type="button"
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
-              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`relative isolate rounded-[10px] px-4 py-2 text-sm font-medium transition-colors ${
                 filter === f ? 'text-ink-950' : 'text-slate-300 hover:text-white'
               }`}
             >
               {filter === f && (
-                <motion.span layoutId="filter-pill" className="absolute inset-0 -z-10 rounded-full bg-accent-primary" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
+                <motion.span
+                  layoutId="filter-pill"
+                  className="absolute inset-0 -z-10 rounded-[10px] bg-accent-primary shadow-[3px_3px_0_0_#121212,3px_3px_0_1.5px_rgba(234,219,195,0.45)]"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
               )}
               {f}
             </button>
@@ -180,46 +188,47 @@ export default function Projects() {
 
         <motion.ul layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {visible.map((p) => (
+            {visible.map((p, i) => (
               <motion.li
                 key={p.id}
                 layout
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.35 }}
-                className="[perspective:900px]"
+                initial={false}
+                exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.25 } }}
+                transition={{ layout: { type: 'spring', stiffness: 300, damping: 30 } }}
               >
-                <article className="glass box3d tilt3d group flex h-full flex-col overflow-hidden rounded-2xl">
-                  <div className="aspect-video overflow-hidden">
-                    <Thumbnail project={p} className="transition duration-500 group-hover:scale-105" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <span className="text-xs font-medium text-accent-secondary">{p.category}</span>
-                    <h3 className="mt-1 text-lg font-semibold">{p.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{p.summary}</p>
-                    <ul className="mt-4 flex flex-wrap gap-1.5">
-                      {p.tech.map((t) => (
-                        <li key={t} className="rounded-md border border-ink-500/80 bg-ink-900 px-2 py-0.5 font-mono text-[11px] text-slate-100">{t}</li>
-                      ))}
-                    </ul>
-                    <div className="mt-5 flex flex-wrap items-center gap-2">
-                      <button type="button" onClick={() => setOpen(p)} className="btn btn-ghost px-3.5 py-2 text-xs">
-                        <FileText className="h-3.5 w-3.5" color={ICON_COLOR.file} /> Case Study
-                      </button>
-                      {p.github && (
-                        <a href={p.github} target="_blank" rel="noreferrer" className="btn btn-ghost px-3.5 py-2 text-xs" aria-label={`${p.title} on GitHub`}>
-                          <BrandIcon id="github" className="h-3.5 w-3.5" /> GitHub
-                        </a>
-                      )}
-                      {p.live && (
-                        <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-primary px-3.5 py-2 text-xs" aria-label={`${p.title} live demo`}>
-                          <ExternalLink className="h-3.5 w-3.5" color={ICON_COLOR.link} /> Live Demo
-                        </a>
-                      )}
+                {/* uncovered from the bottom, like every other card on the site */}
+                <Uncover delay={(i % 3) * 0.12} className="h-full">
+                  <article className="tile-card group flex flex-col overflow-hidden">
+                    <div className="aspect-video overflow-hidden border-b border-white/[0.07]">
+                      <Thumbnail project={p} className="transition duration-700 group-hover:scale-105" />
                     </div>
-                  </div>
-                </article>
+                    <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
+                      <span className="text-xs font-medium text-accent-secondary">{p.category}</span>
+                      <h3 className="mt-1 text-lg leading-snug">{p.title}</h3>
+                      <p className="mt-2 flex-1 text-[15px] leading-[1.7] text-slate-400">{p.summary}</p>
+                      <ul className="mt-4 flex flex-wrap gap-1.5">
+                        {p.tech.map((t) => (
+                          <li key={t} className="rounded-[8px] border border-white/10 bg-ink-950 px-2 py-0.5 text-[12px] font-medium text-slate-100">{t}</li>
+                        ))}
+                      </ul>
+                      <div className="mt-6 flex flex-wrap items-center gap-3">
+                        <button type="button" onClick={() => setOpen(p)} className={TILE_BTN}>
+                          <FileText className="h-3.5 w-3.5" color={ICON_COLOR.file} /> Case Study
+                        </button>
+                        {p.github && (
+                          <a href={p.github} target="_blank" rel="noreferrer" className={TILE_BTN} aria-label={`${p.title} on GitHub`}>
+                            <BrandIcon id="github" className="h-3.5 w-3.5" /> GitHub
+                          </a>
+                        )}
+                        {p.live && (
+                          <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-primary btn-tile px-3.5 py-2 text-[13px]" aria-label={`${p.title} live demo`}>
+                            <ExternalLink className="h-3.5 w-3.5" color={ICON_COLOR.link} /> Live Demo
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                </Uncover>
               </motion.li>
             ))}
           </AnimatePresence>

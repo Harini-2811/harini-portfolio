@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useSite } from '../context/SiteContext.jsx';
+import Logo from './Logo.jsx';
 
 // The sections shown in the menu, in page order
 const LINKS = [
@@ -44,7 +45,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
       <motion.div
         aria-hidden="true"
-        className="absolute left-0 top-0 h-[2px] w-full origin-left bg-accent-primary"
+        className="absolute left-0 top-0 h-[2px] w-full origin-left bg-accent-green"
         style={{ scaleX: progress }}
       />
       <nav
@@ -52,28 +53,27 @@ export default function Navbar() {
         className={`transition-all duration-300 ${scrolled ? 'border-b border-ink-600 bg-ink-950/85 backdrop-blur-xl' : 'bg-transparent'}`}
       >
         <div className="container-page flex h-[72px] items-center justify-between gap-6">
-          <a href="#home" className="flex items-center gap-3" aria-label="Harini V, back to top">
-            <span className="grid h-9 w-9 place-items-center rounded-md bg-accent-primary font-mono text-sm font-bold text-ink-950 shadow-[3px_3px_0_#30363D]">
-              HV
-            </span>
-            <span className="font-mono text-base font-bold text-white">Harini V</span>
+          <a href="#home" className="group/logo flex items-center" aria-label="Harini V, back to top">
+            <Logo className="h-10 w-10" />
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">
-            {LINKS.map(([id, name]) => (
+            {LINKS.filter(([id]) => id !== 'contact').map(([id, name]) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'true' : undefined}
-                  className={`relative rounded-md px-3 py-2 font-mono text-[13px] transition-colors ${
-                    active === id ? 'text-ink-950' : 'text-slate-400 hover:text-white'
+                  className={`relative isolate rounded-[10px] px-3.5 py-2 text-[13px] font-medium transition-colors ${
+                    active === id ? 'text-white' : 'text-slate-400 hover:text-white'
                   }`}
                 >
+                  {/* a soft cream tile (same shape as the background tiles) slides behind the current link */}
                   {active === id && (
                     <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-md bg-accent-primary shadow-[3px_3px_0_#30363D]"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      layoutId="nav-tile"
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 rounded-[10px] bg-accent-primary/10 shadow-[inset_0_0_0_1px_rgba(234,219,195,0.18)]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
                   {name}
@@ -81,6 +81,10 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+
+          <a href="#contact" className="btn btn-primary btn-tile hidden px-5 py-2 text-[13px] lg:inline-flex">
+            Contact
+          </a>
 
           <button
             type="button"
@@ -128,11 +132,11 @@ export default function Navbar() {
                     <a
                       href={`#${id}`}
                       onClick={() => setOpen(false)}
-                      className={`block rounded-lg px-3 py-3 font-mono text-[15px] ${
+                      className={`block rounded-lg px-3 py-3 text-[15px] font-medium ${
                         active === id ? 'bg-ink-800 text-white' : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      <span className="mr-3 font-mono text-xs text-accent-primary/70">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="mr-3 text-xs text-accent-green">{String(i + 1).padStart(2, '0')}</span>
                       {name}
                     </a>
                   </motion.li>

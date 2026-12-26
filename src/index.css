@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 /*
-  Theme: black page, navy #11212D and silver #CCD0CF from the palette.
-  Flat fills only, no gradients.
+  Theme: charcoal and cream. Near-black page, cream type, huge condensed titles
+  (Bricolage Grotesque, narrow), all other text in Bricolage Grotesque at normal width, cream pill buttons and quiet dark cards.
 */
 
 @layer base {
@@ -17,11 +17,14 @@
   }
   body {
     @apply bg-ink-950 font-sans text-slate-300 antialiased;
+    letter-spacing: -0.012em; /* Bricolage runs a little wide at text sizes */
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   h1, h2 { @apply font-display text-white; } /* titles */
-  h3 { @apply font-sans font-bold text-white; } /* card headings are content: same font as the menu */
+  /* titles: Bricolage Grotesque, extra bold, narrow (75% width), letters pulled close */
+  .font-display, h1, h2 { font-weight: 800; font-stretch: 75%; letter-spacing: -0.012em; }
+  h3 { @apply font-sans font-bold text-white; letter-spacing: -0.015em; } /* card headings are content: same font as the menu */
   section[id] { scroll-margin-top: 72px; }
   ::selection { background: rgba(204, 208, 207, 0.3); color: #E3E7E6; }
   :focus-visible {
@@ -43,34 +46,23 @@
   .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .section-pad { @apply py-24 sm:py-28; }
 
-  /* Card: flat navy with a crisp silver edge, used everywhere */
+  /* Card: quiet dark green-charcoal with a hairline edge, used everywhere */
   .glass {
     @apply relative isolate border;
-    border-color: rgba(204, 208, 207, 0.28);
-    background: #0D1117;
-    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    border-color: rgba(239, 230, 214, 0.08);
+    background: #1B1A19;
+    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
   @media (hover: hover) {
-    .glass:hover { border-color: rgba(204, 208, 207, 0.6); }
+    .glass:hover { border-color: rgba(234, 219, 195, 0.35); }
   }
 
-  /* 3D box: a solid slab edge in one flat colour */
-  .glass.box3d {
-    box-shadow:
-      1px 1px 0 #30363D, 2px 2px 0 #30363D, 3px 3px 0 #30363D, 4px 4px 0 #30363D,
-      5px 5px 0 #30363D, 6px 6px 0 #30363D, 7px 7px 0 #30363D, 8px 8px 0 #30363D,
-      14px 18px 34px -10px rgba(0, 0, 0, 0.6);
-  }
+  /* Cards used to have a thick 3D edge; this theme keeps them flat, with a soft lift on hover */
+  .glass.box3d { box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8); }
   @media (hover: hover) {
     .glass.box3d:hover,
-    .glass.box3d.is-tilted {
-      box-shadow:
-        1px 1px 0 #484F58, 2px 2px 0 #484F58, 3px 3px 0 #484F58, 4px 4px 0 #484F58,
-        5px 5px 0 #484F58, 6px 6px 0 #484F58, 7px 7px 0 #484F58, 8px 8px 0 #484F58,
-        9px 9px 0 #484F58, 10px 10px 0 #484F58,
-        20px 26px 40px -10px rgba(0, 0, 0, 0.7);
-    }
+    .glass.box3d.is-tilted { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(234, 219, 195, 0.12); }
   }
 
   /* 3D cards: lean toward the mouse (angles set in CursorGlow) and lift off the page */
@@ -89,33 +81,25 @@
 
   /* Buttons with a light sweep on hover */
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3 text-sm font-semibold transition duration-300;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold transition duration-300;
   }
-  .btn::after {
-    content: '';
-    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/25;
-    transform: translateX(-120%) skewX(-20deg);
-  }
-  .btn:hover::after { animation: shine 0.8s ease; }
-  /* Solid silver: the main action */
+  /* White pill: the main action */
   .btn-primary {
-    @apply border-2 border-accent-primary bg-accent-primary text-ink-950 hover:-translate-y-0.5;
-    box-shadow: 4px 4px 0 #484F58;
+    @apply bg-accent-primary text-ink-950 hover:-translate-y-0.5;
+    box-shadow: 0 10px 30px -12px rgba(234, 219, 195, 0.35);
   }
-  .btn-primary:hover { box-shadow: 6px 6px 0 #484F58; }
-  /* Silver outline that fills with silver on hover */
+  .btn-primary:hover { background: #F5EBDA; }
+  /* Outlined pill */
   .btn-ghost {
-    @apply border-2 border-accent-primary bg-ink-900 text-accent-primary hover:-translate-y-0.5 hover:bg-accent-primary hover:text-ink-950;
-    box-shadow: 4px 4px 0 #30363D;
+    @apply border border-white/30 bg-transparent text-white hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/5;
   }
-  .btn-ghost:hover { box-shadow: 6px 6px 0 #484F58; }
 
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-ink-500 bg-ink-900 px-3 py-1 text-xs font-medium text-white;
   }
 
   /* Headings: solid silver */
-  .title-tint { color: #CCD0CF; }
+  .title-tint { color: #EADBC3; }
 
   .card-hover {
     @apply transition duration-300 hover:-translate-y-1 hover:border-accent-primary/60;
@@ -164,12 +148,86 @@
 @keyframes frame-sway { 50% { transform: rotate(3deg); } }
 @keyframes frame-sway-back { 50% { transform: rotate(-5deg); } }
 
-/* Twinkle for the Experience timeline sparkle */
-.line-sparkle { animation: twinkle 2.2s ease-in-out infinite; }
-@keyframes twinkle {
-  0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.5; }
-  50% { transform: scale(1) rotate(45deg); opacity: 1; }
+/* Home photo frame: a still, thin cream border */
+.photo-frame {
+  background: rgba(234, 219, 195, 0.22);
+  box-shadow: 0 0 40px -14px rgba(234, 219, 195, 0.3);
 }
+
+/* Labels hanging off the home photo: a cream tile with a thin offset outline behind, like the HV logo */
+.photo-tag { display: inline-block; }
+.photo-tag-face {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 10px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
+  background: #EADBC3; color: #121212;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.photo-tag-edge {
+  position: absolute; inset: 0; border-radius: 10px;
+  border: 1.5px solid rgba(234, 219, 195, 0.45);
+  transform: translate(4px, 4px);
+}
+/* hovering a label slides it into its outline, like the logo */
+@media (hover: hover) { .photo-tag:hover .photo-tag-face { transform: translate(2px, 2px); } }
+/* the hand rests tilted, like a wave, and waves once after the label appears */
+.wave-hand { color: #121212; rotate: -22deg; transform-origin: 60% 90%; animation: wave-hand 1.4s ease-in-out 2.2s 1; }
+@keyframes wave-hand { 15%, 45% { transform: rotate(16deg); } 30%, 60% { transform: rotate(-8deg); } 75%, 100% { transform: rotate(0); } }
+
+
+
+/* Tile buttons (home buttons, navbar Contact, social icons): the same shape and 3D as the HV logo and the photo labels.
+   A thin cream outline sits offset behind each tile; on hover the tile slides into it, on click it presses in.
+   The outline is two box-shadows: a page-coloured fill on top of a slightly larger cream ring. */
+.btn-tile {
+  --edge: rgba(234, 219, 195, 0.45); --page: #121212; --o: 4px;
+  border-radius: 10px !important;
+  transform: translate(0, 0);
+  box-shadow: var(--o) var(--o) 0 0 var(--page), var(--o) var(--o) 0 1.5px var(--edge);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, border-color 0.3s !important;
+}
+.btn-tile svg { transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1); }
+@media (hover: hover) {
+  .btn-tile:hover { --o: 2px; transform: translate(2px, 2px) !important; }
+  .btn-tile:hover svg { transform: scale(1.12) rotate(-8deg); }
+}
+.btn-tile:active { --o: 0px; transform: translate(4px, 4px) !important; transition-duration: 0.08s !important; }
+
+/* About cards: quiet dark tiles with the same offset outline as the logo and buttons.
+   On hover a card slides gently into its outline. */
+.tile-card {
+  --o: 5px;
+  position: relative; height: 100%;
+  border-radius: 14px;
+  background: #1B1A19;
+  border: 1px solid rgba(239, 230, 214, 0.08);
+  box-shadow: var(--o) var(--o) 0 0 #121212, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.22);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+@media (hover: hover) {
+  .tile-card:hover { --o: 3px; transform: translate(2px, 2px); border-color: rgba(234, 219, 195, 0.18); }
+}
+.tile-card-cream { height: auto; background: #EADBC3; color: #121212; border-color: transparent; }
+.tile-card-still, .tile-card-still:hover { --o: 5px !important; transform: none !important; } /* the form box: stays put while typing */
+
+/* Twinkle for the Experience timeline sparkle */
+/* Experience timeline: the date tile, dim until the line reaches its job, then lit */
+.date-tile {
+  --o: 4px;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border-radius: 10px; padding: 0.45rem 0.85rem;
+  background: #1B1A19; border: 1px solid rgba(239, 230, 214, 0.1);
+  color: #938C81; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+  box-shadow: var(--o) var(--o) 0 0 #121212, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.14);
+  transition: color .5s, background-color .5s, border-color .5s, box-shadow .5s;
+}
+.date-tile.is-lit {
+  background: #EADBC3; color: #121212; border-color: transparent;
+  box-shadow: var(--o) var(--o) 0 0 #121212, var(--o) var(--o) 0 1.5px rgba(234, 219, 195, 0.45);
+}
+.date-tile svg { transition: color .5s; }
+.date-tile.is-lit svg { color: #121212; }
 
 @keyframes shine {
   from { transform: translateX(-120%) skewX(-20deg); }
@@ -177,7 +235,7 @@
 }
 
 /* Base colour (also shows behind the loader) */
-body { background: #000000; }
+body { background: #121212; }
 
 /* The background pattern fades slightly toward the edges of the screen */
 .bg-pattern {

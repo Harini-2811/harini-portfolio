@@ -1,87 +1,132 @@
-import { GraduationCap } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { Code2, GraduationCap, Music, Rocket, Trophy } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
-import Reveal from '../components/Reveal.jsx';
 import CountUp from '../components/CountUp.jsx';
+import Uncover from '../components/Uncover.jsx';
 import profile from '../data/profile.json';
 import { ICON_COLOR } from '../components/Icons.jsx';
 
-/** Text with **marked** words shown bold and bright. */
-function Rich({ text }) {
-  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
-    i % 2 ? (
-      <strong key={i} className="font-bold text-white">
-        {part}
-      </strong>
-    ) : (
-      part
-    ),
+const ease = [0.16, 1, 0.3, 1];
+
+/* The story line: each word starts dim and brightens as you scroll past, like reading along. */
+function StoryLine({ text }) {
+  const ref = useRef(null);
+  const still = useReducedMotion();
+  const words = text.split(' ');
+  const [lit, setLit] = useState(still ? words.length : 0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.5'] });
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    if (!still) setLit(Math.round(v * words.length));
+  });
+  return (
+    <p ref={ref} className="text-base font-semibold leading-[1.6] text-white sm:text-[1.05rem] lg:text-[1.12rem]" aria-label={text}>
+      {words.map((w, i) => (
+        <span key={i} aria-hidden="true" className="transition-opacity duration-500" style={{ opacity: i < lit ? 1 : 0.22 }}>
+          {w}{' '}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+// Icons for the achievement points in the intro card, in the same order as about.highlights
+const POINT_ICONS = [
+  { icon: Rocket, color: ICON_COLOR.rocket },
+  { icon: Trophy, color: ICON_COLOR.trophy },
+  { icon: Code2, color: ICON_COLOR.code },
+];
+
+function IconBox({ icon: Icon, color }) {
+  return (
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-white/10 bg-ink-950">
+      <Icon className="h-[18px] w-[18px]" color={color} aria-hidden="true" />
+    </span>
   );
 }
 
 export default function About() {
   const { about, aboutStats, education } = profile;
+  const still = useReducedMotion();
   return (
-    <section id="about" className="section-pad relative">
+    <section id="about" className="relative pb-24 pt-12 sm:pb-28 sm:pt-16">
       <div className="container-page">
         <SectionHeading title="About Me" />
 
-        {/* Opening line and story on the left (wide, so lines can run long);
-            stats and education stacked on the right, starting level with the opening line */}
-        <div className="grid gap-10 lg:grid-cols-[1fr_280px] lg:gap-14">
-          <div>
-          <Reveal>
-            <p className="max-w-[42ch] text-xl font-semibold leading-snug text-white sm:text-2xl lg:text-[1.7rem] lg:leading-[1.35]">
-              {about.lead}
-            </p>
-          </Reveal>
+        <div className="grid gap-6 lg:grid-cols-[1fr_280px] lg:gap-8">
+          {/* left: the story in cards */}
+          <div className="flex flex-col gap-5">
+            <Uncover>
+              <div className="tile-card px-6 py-4 sm:px-8 sm:py-[1.1rem]">
+                <StoryLine text={about.lead} />
+              </div>
+            </Uncover>
 
-          <Reveal delay={0.1}>
-            <div className="mt-8 space-y-6 text-base leading-[1.8] text-slate-400 sm:text-[1.0625rem]">
-              <p><Rich text={about.intro} /></p>
+            <Uncover delay={0.08}>
+              <div className="tile-card px-6 py-6 sm:px-8">
+                <p className="text-[15px] leading-[1.8] text-slate-300 sm:text-base">{about.intro}</p>
 
-              <ul className="space-y-3">
-                {about.highlights.map((h) => (
-                  <li key={h} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-accent-primary" />
-                    <span><Rich text={h} /></span>
-                  </li>
-                ))}
-              </ul>
+                {/* short achievement points, one after another */}
+                <ul className="mt-5 grid gap-3 border-t border-white/[0.07] pt-5">
+                  {about.highlights.map((text, i) => (
+                    <motion.li
+                      key={i}
+                      className="flex items-start gap-3"
+                      initial={still ? false : { opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, margin: '-40px 0px' }}
+                      transition={{ duration: 0.6, delay: 0.35 + i * 0.12, ease }}
+                    >
+                      <IconBox icon={POINT_ICONS[i].icon} color={POINT_ICONS[i].color} />
+                      <p className="pt-1.5 text-[15px] leading-[1.7] text-slate-300 sm:text-base">{text}</p>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            </Uncover>
 
-              <p><Rich text={about.outro} /></p>
+            <Uncover delay={0.1}>
+              <div className="tile-card flex gap-4 px-6 py-5 sm:px-8">
+                <IconBox icon={Music} color={ICON_COLOR.music} />
+                <p className="text-[15px] leading-[1.8] text-slate-300 sm:text-base">{about.outro}</p>
+              </div>
+            </Uncover>
 
-              <p className="border-l-4 border-accent-primary pl-4 font-semibold text-white"><Rich text={about.closing} /></p>
-            </div>
-          </Reveal>
+            <Uncover delay={0.15}>
+              <div className="tile-card tile-card-cream inline-block px-5 py-3 text-[15px] font-semibold">
+                {about.closing}
+              </div>
+            </Uncover>
           </div>
 
-          <div className="flex flex-col gap-4">
-            <dl className="grid grid-cols-2 gap-4 lg:grid-cols-1">
+          {/* right: numbers and college, in the same tiles */}
+          <div className="flex flex-col gap-5">
+            <dl className="grid grid-cols-2 gap-5 lg:grid-cols-1">
               {aboutStats.map((s, i) => (
-                <Reveal key={s.label} delay={0.08 * i} className="glass box3d card-hover rounded-2xl px-5 py-4">
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-2xl font-bold text-white sm:text-3xl">
-                    <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
-                  </dd>
-                  <dd aria-hidden="true" className="mt-1 text-sm text-slate-400">
-                    {s.label}
-                  </dd>
-                </Reveal>
+                <Uncover key={s.label} delay={0.1 + i * 0.08}>
+                  <div className="tile-card px-5 py-4">
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd className="font-display text-4xl text-accent-primary">
+                      <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
+                    </dd>
+                    <dd aria-hidden="true" className="mt-1 text-sm text-slate-400">
+                      {s.label}
+                    </dd>
+                  </div>
+                </Uncover>
               ))}
             </dl>
 
-            <Reveal delay={0.3}>
-              <div className="glass box3d flex items-start gap-4 rounded-2xl px-5 py-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-ink-500 bg-ink-900">
-                  <GraduationCap className="h-5 w-5" color={ICON_COLOR.graduation} aria-hidden="true" />
-                </span>
+            <Uncover delay={0.45}>
+              <div className="tile-card flex items-start gap-4 px-5 py-4">
+                <IconBox icon={GraduationCap} color={ICON_COLOR.graduation} />
                 <div className="min-w-0">
                   <p className="font-semibold text-white">{education.college}</p>
                   <p className="mt-0.5 text-sm text-slate-300">{education.degree}</p>
                   <p className="mt-1 text-sm text-slate-400">{education.period}</p>
                 </div>
               </div>
-            </Reveal>
+            </Uncover>
           </div>
         </div>
       </div>

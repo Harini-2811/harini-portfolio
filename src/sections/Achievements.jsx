@@ -1,72 +1,45 @@
 import { useCallback, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { ExternalLink, Image as ImageIcon } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { Eye } from 'lucide-react';
 import ProofViewer from '../components/ProofViewer.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import CountUp from '../components/CountUp.jsx';
+import Uncover from '../components/Uncover.jsx';
 import { ICON_COLOR, Icon } from '../components/Icons.jsx';
 import achievements from '../data/achievements.json';
 
+/* One achievement: the same 3D tile as the About cards, uncovered from the bottom when it scrolls in. */
 function AchievementCard({ a, index, onProof }) {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const srx = useSpring(rx, { stiffness: 200, damping: 18 });
-  const sry = useSpring(ry, { stiffness: 200, damping: 18 });
-
-  const onMove = (e) => {
-    if (reduce || e.pointerType !== 'mouse') return;
-    const r = ref.current.getBoundingClientRect();
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
-    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
-  };
-  const reset = () => {
-    rx.set(0);
-    ry.set(0);
-  };
-
+  const proofBtn = 'btn-tile inline-flex items-center gap-2 border border-white/15 bg-ink-950 px-3.5 py-2 text-sm font-semibold text-accent-primary';
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px 0px' }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-      style={{ perspective: 900 }}
-    >
-      <motion.article
-        ref={ref}
-        onPointerMove={onMove}
-        onPointerLeave={reset}
-        style={{ rotateX: srx, rotateY: sry }}
-        className="glass box3d group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-shadow duration-300 hover:border-accent-primary/40"
-      >
+    <Uncover as="li" delay={index * 0.12} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+      <article ref={ref} className="tile-card flex flex-col px-6 py-6">
         <div className="flex items-start justify-between gap-4">
-          <span className={`grid h-12 w-12 place-items-center rounded-xl border border-ink-500 bg-ink-900 text-white`}>
-            <Icon name={a.icon} className={`icon-act icon-act-${a.icon} h-6 w-6`} />
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-white/10 bg-ink-950">
+            <Icon name={a.icon} className={`icon-act icon-act-${a.icon} h-[22px] w-[22px]`} />
           </span>
-          <span className="font-sans text-3xl font-bold text-accent-primary">
+          <span className="font-display text-4xl leading-none text-accent-primary">
             <CountUp value={a.stat.value} prefix={a.stat.prefix} suffix={a.stat.suffix} />
           </span>
         </div>
-        <h3 className="mt-5 text-lg font-semibold">{a.title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{a.text}</p>
+        <h3 className="mt-5 text-lg leading-snug">{a.title}</h3>
+        <p className="mt-2 flex-1 text-[15px] leading-[1.7] text-slate-400">{a.text}</p>
         {a.proof?.length > 0 && (
-          <div className="mt-5">
+          <div className="mt-6">
             {a.proof[0].type === 'link' ? (
-              <a href={a.proof[0].url} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1.5 text-sm font-medium text-accent-primary hover:underline`}>
-                View proof <ExternalLink className="h-3.5 w-3.5" color={ICON_COLOR.link} />
+              <a href={a.proof[0].url} target="_blank" rel="noreferrer" className={proofBtn}>
+                <Eye className="h-4 w-4" color={ICON_COLOR.image} aria-hidden="true" /> View proof
               </a>
             ) : (
-              <button type="button" onClick={() => onProof({ ...a, origin: ref.current })} className={`inline-flex items-center gap-1.5 text-sm font-medium text-accent-primary hover:underline`}>
-                <ImageIcon className="h-3.5 w-3.5" color={ICON_COLOR.image} /> View proof{a.proof.length > 1 ? ` (${a.proof.length})` : ''}
+              <button type="button" onClick={() => onProof({ ...a, origin: ref.current })} className={proofBtn}>
+                <Eye className="h-4 w-4" color={ICON_COLOR.image} aria-hidden="true" /> View proof{a.proof.length > 1 ? ` (${a.proof.length})` : ''}
               </button>
             )}
           </div>
         )}
-      </motion.article>
-    </motion.li>
+      </article>
+    </Uncover>
   );
 }
 
@@ -76,7 +49,7 @@ export default function Achievements() {
   return (
     <section id="achievements" className="section-pad relative">
       <div className="container-page">
-        <SectionHeading title="Achievements" subtitle="Rankings, hackathons and competitions that mark the journey so far." />
+        <SectionHeading title="Achievements" />
         <ul className="flex flex-wrap justify-center gap-6">
           {achievements.map((a, i) => (
             <AchievementCard key={a.id} a={a} index={i} onProof={setViewing} />
