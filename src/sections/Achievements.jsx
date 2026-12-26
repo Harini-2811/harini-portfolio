@@ -24,7 +24,7 @@ function AchievementCard({ a, index, onProof }) {
           </span>
         </div>
         <h3 className="mt-5 text-lg leading-snug">{a.title}</h3>
-        <p className="mt-2 flex-1 text-[15px] leading-[1.7] text-slate-400">{a.text}</p>
+        <p className="mt-2 flex-1 text-[17px] sm:text-[18px] leading-[1.7] text-slate-400">{a.text}</p>
         {a.proof?.length > 0 && (
           <div className="mt-6">
             {a.proof[0].type === 'link' ? (

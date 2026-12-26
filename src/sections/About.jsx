@@ -64,7 +64,7 @@ export default function About() {
 
             <Uncover delay={0.08}>
               <div className="tile-card px-6 py-6 sm:px-8">
-                <p className="text-[15px] leading-[1.8] text-slate-300 sm:text-base">{about.intro}</p>
+                <p className="text-[17px] sm:text-[18px] leading-[1.8] text-slate-300">{about.intro}</p>
 
                 {/* short achievement points, one after another */}
                 <ul className="mt-5 grid gap-3 border-t border-white/[0.07] pt-5">
@@ -75,10 +75,10 @@ export default function About() {
                       initial={still ? false : { opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: '-40px 0px' }}
-                      transition={{ duration: 0.6, delay: 0.35 + i * 0.12, ease }}
+                      transition={{ duration: 0.45, delay: 0.2 + i * 0.08, ease }}
                     >
                       <IconBox icon={POINT_ICONS[i].icon} color={POINT_ICONS[i].color} />
-                      <p className="pt-1.5 text-[15px] leading-[1.7] text-slate-300 sm:text-base">{text}</p>
+                      <p className="pt-1.5 text-[17px] sm:text-[18px] leading-[1.7] text-slate-300">{text}</p>
                     </motion.li>
                   ))}
                 </ul>
@@ -88,12 +88,12 @@ export default function About() {
             <Uncover delay={0.1}>
               <div className="tile-card flex gap-4 px-6 py-5 sm:px-8">
                 <IconBox icon={Music} color={ICON_COLOR.music} />
-                <p className="text-[15px] leading-[1.8] text-slate-300 sm:text-base">{about.outro}</p>
+                <p className="text-[17px] sm:text-[18px] leading-[1.8] text-slate-300">{about.outro}</p>
               </div>
             </Uncover>
 
             <Uncover delay={0.15}>
-              <div className="tile-card tile-card-cream inline-block px-5 py-3 text-[15px] font-semibold">
+              <div className="tile-card tile-card-cream inline-block px-5 py-3 text-[17px] sm:text-[18px] font-semibold">
                 {about.closing}
               </div>
             </Uncover>
@@ -106,7 +106,7 @@ export default function About() {
                 <Uncover key={s.label} delay={0.1 + i * 0.08}>
                   <div className="tile-card px-5 py-4">
                     <dt className="sr-only">{s.label}</dt>
-                    <dd className="font-display text-4xl text-accent-primary">
+                    <dd className="font-display text-3xl text-accent-primary sm:text-4xl">
                       <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
                     </dd>
                     <dd aria-hidden="true" className="mt-1 text-sm text-slate-400">

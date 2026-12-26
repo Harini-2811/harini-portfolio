@@ -32,7 +32,7 @@ export default function Links() {
                     <ArrowUpRight color={ICON_COLOR.link} className="h-5 w-5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-secondary" />
                   </span>
                   <span className="mt-0.5 block truncate text-sm text-accent-secondary">{l.handle}</span>
-                  <span className="mt-3 block text-[15px] leading-[1.7] text-slate-400">{l.description}</span>
+                  <span className="mt-3 block text-[17px] sm:text-[18px] leading-[1.7] text-slate-400">{l.description}</span>
                 </span>
               </a>
             </Uncover>

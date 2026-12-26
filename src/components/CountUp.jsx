@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, useInView, useReducedMotion } from 'framer-motion';
 
 /** Counts from 0 to value once visible. Screen readers get the final value. */
-export default function CountUp({ value, prefix = '', suffix = '', decimals = 0, duration = 1.6 }) {
+export default function CountUp({ value, prefix = '', suffix = '', decimals = 0, duration = 0.7 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px 0px' });
+  const inView = useInView(ref, { once: true }); // start counting the moment the number reaches the screen
   const reduce = useReducedMotion();
   const [current, setCurrent] = useState(0);
 

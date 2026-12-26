@@ -136,7 +136,7 @@ export default function Skills() {
                   initial={still ? false : 'hidden'}
                   whileInView="show"
                   viewport={{ once: true, margin: '-40px 0px' }}
-                  variants={{ show: { transition: { delayChildren: 0.45 + (i % 3) * 0.12, staggerChildren: 0.06 } } }}
+                  variants={{ show: { transition: { delayChildren: 0.2 + (i % 3) * 0.06, staggerChildren: 0.04 } } }}
                 >
                   {group.skills.map((name) => (
                     <motion.li

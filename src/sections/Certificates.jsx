@@ -43,7 +43,7 @@ export default function Certificates() {
                     <Award className="h-4 w-4" color={ICON_COLOR.award} aria-hidden="true" /> {c.issuer}
                   </p>
                   <h3 className="mt-2 text-lg leading-snug">{c.title}</h3>
-                  <p className="mt-2 flex-1 text-[15px] leading-[1.7] text-slate-400">{c.description}</p>
+                  <p className="mt-2 flex-1 text-[17px] sm:text-[18px] leading-[1.7] text-slate-400">{c.description}</p>
                   <div className="mt-6 flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 text-[13px] text-slate-400">
                       <Calendar className="h-3.5 w-3.5" color={ICON_COLOR.calendar} aria-hidden="true" /> {c.date}

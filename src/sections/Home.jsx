@@ -123,7 +123,7 @@ export default function Home() {
               </span>
             </motion.p>
 
-            <motion.p {...item(0.45)} className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-400">
+            <motion.p {...item(0.45)} className="mt-3 max-w-md text-[17px] leading-relaxed text-slate-400">
               “{profile.quote}”
             </motion.p>
 

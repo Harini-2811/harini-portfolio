@@ -205,10 +205,10 @@ export default function Projects() {
                     <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
                       <span className="text-xs font-medium text-accent-secondary">{p.category}</span>
                       <h3 className="mt-1 text-lg leading-snug">{p.title}</h3>
-                      <p className="mt-2 flex-1 text-[15px] leading-[1.7] text-slate-400">{p.summary}</p>
+                      <p className="mt-2 flex-1 text-[17px] sm:text-[18px] leading-[1.7] text-slate-400">{p.summary}</p>
                       <ul className="mt-4 flex flex-wrap gap-1.5">
                         {p.tech.map((t) => (
-                          <li key={t} className="rounded-[8px] border border-white/10 bg-ink-950 px-2 py-0.5 text-[12px] font-medium text-slate-100">{t}</li>
+                          <li key={t} className="rounded-[8px] border border-white/10 bg-ink-950 px-2 py-0.5 text-[13px] font-medium text-slate-100">{t}</li>
                         ))}
                       </ul>
                       <div className="mt-6 flex flex-wrap items-center gap-3">

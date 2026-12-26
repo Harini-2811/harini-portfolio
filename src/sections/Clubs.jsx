@@ -23,7 +23,7 @@ function ClubCard({ club, index }) {
   const { icon: RoleIcon, color } = ROLE_ICON[club.icon] ?? ROLE_ICON.users;
   const tag = TAG_ICON[club.team] ?? TAG_ICON['Development Team'];
   const TagIcon = tag.icon;
-  const delay = index * 0.15;
+  const delay = index * 0.1;
   const rise = (d) =>
     still
       ? {}
@@ -31,7 +31,7 @@ function ClubCard({ club, index }) {
           initial: { opacity: 0, y: 12 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, margin: '-40px 0px' },
-          transition: { duration: 0.6, delay: delay + d, ease },
+          transition: { duration: 0.45, delay: delay + d * 0.5, ease },
         };
 
   return (
@@ -47,7 +47,7 @@ function ClubCard({ club, index }) {
                     initial: { scale: 0.6, opacity: 0 },
                     whileInView: { scale: 1, opacity: 1 },
                     viewport: { once: true, margin: '-40px 0px' },
-                    transition: { type: 'spring', stiffness: 260, damping: 16, delay: delay + 0.35 },
+                    transition: { type: 'spring', stiffness: 300, damping: 18, delay: delay + 0.18 },
                   })}
             >
               <RoleIcon className="h-7 w-7" color={color} aria-hidden="true" />
@@ -77,7 +77,7 @@ function ClubCard({ club, index }) {
             <TagIcon className="h-3.5 w-3.5" color={tag.color} aria-hidden="true" />
             {club.team}
           </span>
-          <p className="text-[15px] text-slate-300">{club.description}</p>
+          <p className="text-[17px] sm:text-[18px] text-slate-300">{club.description}</p>
         </motion.div>
       </article>
     </Uncover>

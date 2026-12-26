@@ -130,7 +130,7 @@ export default function Experience() {
                       </div>
                       <h3 className="text-lg sm:text-xl">{item.role}</h3>
                       <p className="mt-1 text-sm font-medium text-accent-secondary">{item.org}</p>
-                      <p className="mt-3 text-[15px] leading-[1.7] text-slate-300 sm:text-base">{item.description}</p>
+                      <p className="mt-3 text-[17px] sm:text-[18px] leading-[1.7] text-slate-300">{item.description}</p>
                       {item.certificate && <CertificateLink cert={item.certificate} onOpen={() => setOpen(item)} />}
                     </article>
                   </Uncover>
@@ -147,7 +147,7 @@ export default function Experience() {
                     initial={{ opacity: 0, x: 24 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: '-80px 0px' }}
-                    transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                     className="hidden pt-[1.3rem] md:col-start-3 md:row-start-1 md:ml-7 md:block"
                   >
                     <DateTile item={item} lit={lit} />
