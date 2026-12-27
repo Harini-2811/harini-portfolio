@@ -116,37 +116,35 @@
 @media (hover: hover) {
   /* rocket: lifts off with a glow from the engine */
   .group:hover .icon-act-rocket {
-    transform: translate(4px, -5px);
-    filter: drop-shadow(-4px 5px 4px rgba(204, 208, 207, 0.6));
-    animation: icon-rumble 0.16s linear 4;
+    transform: translate(2px, -2px);
+    filter: drop-shadow(-2px 3px 3px rgba(204, 208, 207, 0.35));
   }
   /* medal: swings from its ribbon and settles */
-  .group:hover .icon-act-medal { transform-origin: 50% 0; animation: icon-swing 1.3s ease-in-out; }
+  .group:hover .icon-act-medal { transform-origin: 50% 0; animation: icon-swing 1.1s ease-in-out; }
   /* trophy: raised with a little wiggle */
-  .group:hover .icon-act-trophy { transform: translateY(-3px) scale(1.1); animation: icon-cheer 0.7s ease-in-out; }
+  .group:hover .icon-act-trophy { transform: translateY(-2px) scale(1.04); }
   /* award: turns round once, like a coin */
-  .group:hover .icon-act-award { animation: icon-flip 0.9s cubic-bezier(0.45, 0, 0.2, 1); }
+  .group:hover .icon-act-award { transform: scale(1.06); }
   /* code: the brackets open up (overflow keeps their tips from being cut off) */
   .icon-act-code { overflow: visible; }
-  .group:hover .icon-act-code path:nth-of-type(1) { transform: translateX(2.5px); }
-  .group:hover .icon-act-code path:nth-of-type(2) { transform: translateX(-2.5px); }
+  .group:hover .icon-act-code path:nth-of-type(1) { transform: translateX(1.2px); }
+  .group:hover .icon-act-code path:nth-of-type(2) { transform: translateX(-1.2px); }
 }
 /* These use the separate translate/rotate properties so they add to the transforms above */
 @keyframes icon-rumble { 25% { translate: 0.7px 0; } 75% { translate: -0.7px 0; } }
 @keyframes icon-swing {
-  15% { rotate: 18deg; }
-  35% { rotate: -14deg; }
-  55% { rotate: 9deg; }
-  75% { rotate: -5deg; }
+  20% { rotate: 7deg; }
+  50% { rotate: -4deg; }
+  75% { rotate: 2deg; }
 }
 @keyframes icon-cheer { 25% { rotate: -10deg; } 60% { rotate: 8deg; } }
 @keyframes icon-flip { to { rotate: y 360deg; } }
 
 /* Tilted outlines around the home photo */
-.frame-tilt { transform: rotate(5deg); animation: frame-sway 11s ease-in-out infinite; }
-.frame-tilt-back { transform: rotate(-3deg); animation: frame-sway-back 14s ease-in-out infinite; }
-@keyframes frame-sway { 50% { transform: rotate(3deg); } }
-@keyframes frame-sway-back { 50% { transform: rotate(-5deg); } }
+.frame-tilt { transform: rotate(5deg); animation: frame-sway 18s ease-in-out infinite; }
+.frame-tilt-back { transform: rotate(-3deg); animation: frame-sway-back 22s ease-in-out infinite; }
+@keyframes frame-sway { 50% { transform: rotate(4deg); } }
+@keyframes frame-sway-back { 50% { transform: rotate(-4deg); } }
 
 /* Home photo frame: a still, thin cream border */
 .photo-frame {
@@ -170,10 +168,10 @@
   transform: translate(4px, 4px);
 }
 /* hovering a label slides it into its outline, like the logo */
-@media (hover: hover) { .photo-tag:hover .photo-tag-face { transform: translate(2px, 2px); } }
+@media (hover: hover) { .photo-tag:hover .photo-tag-face { transform: translate(1px, 1px); } }
 /* the hand rests tilted, like a wave, and waves once after the label appears */
 .wave-hand { color: #121212; rotate: -22deg; transform-origin: 60% 90%; animation: wave-hand 1.4s ease-in-out 2.2s 1; }
-@keyframes wave-hand { 15%, 45% { transform: rotate(16deg); } 30%, 60% { transform: rotate(-8deg); } 75%, 100% { transform: rotate(0); } }
+@keyframes wave-hand { 15%, 45% { transform: rotate(9deg); } 30%, 60% { transform: rotate(-4deg); } 75%, 100% { transform: rotate(0); } }
 
 
 
@@ -189,8 +187,8 @@
 }
 .btn-tile svg { transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1); }
 @media (hover: hover) {
-  .btn-tile:hover { --o: 2px; transform: translate(2px, 2px) !important; }
-  .btn-tile:hover svg { transform: scale(1.12) rotate(-8deg); }
+  .btn-tile:hover { --o: 3px; transform: translate(1px, 1px) !important; }
+  .btn-tile:hover svg { transform: scale(1.05); }
 }
 .btn-tile:active { --o: 0px; transform: translate(4px, 4px) !important; transition-duration: 0.08s !important; }
 
@@ -206,7 +204,7 @@
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
 }
 @media (hover: hover) {
-  .tile-card:hover { --o: 3px; transform: translate(2px, 2px); border-color: rgba(234, 219, 195, 0.18); }
+  .tile-card:hover { --o: 4px; transform: translate(1px, 1px); border-color: rgba(234, 219, 195, 0.18); }
 }
 .tile-card-cream { height: auto; background: #EADBC3; color: #121212; border-color: transparent; }
 .tile-card-still, .tile-card-still:hover { --o: 5px !important; transform: none !important; } /* the form box: stays put while typing */
@@ -226,6 +224,10 @@
   background: #EADBC3; color: #121212; border-color: transparent;
   box-shadow: var(--o) var(--o) 0 0 #121212, var(--o) var(--o) 0 1.5px rgba(234, 219, 195, 0.45);
 }
+/* a date tile that presses like the buttons: slides into its outline on hover, pushes in on click */
+.date-tile.tile-press { cursor: default; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) { .date-tile.tile-press:hover { --o: 3px; transform: translate(1px, 1px); } }
+.date-tile.tile-press:active { --o: 0px; transform: translate(4px, 4px); transition-duration: 0.08s; }
 .date-tile svg { transition: color .5s; }
 .date-tile.is-lit svg { color: #121212; }
 

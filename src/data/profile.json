@@ -10,14 +10,17 @@
   ],
   "quote": "You can't add days to your life, but you can add life to your days, and I intend to make every day count.",
   "about": {
-    "lead": "Once upon a time, a girl wrote her first line of code. It didn't work. Neither did the next fifty. She's still surviving, one bug at a time.",
-    "intro": "Hi, I'm Harini V, a second-year Computer Science student building AI-integrated full stack apps. I don't wait until I know everything. I start building, and the learning catches up.",
-    "outro": "Music is the one background process I never kill. When my thoughts refuse to compile, I journal, write a poem, or sketch. Poetry taught me every word counts, sketching taught me patience, and programming taught me one missing bracket can ruin a perfectly good evening.",
-    "closing": "My philosophy is simple: make every day count.",
+    "lead": "Somewhere between solving problems and creating new ones, I found my favourite thing to do: build.",
+    "intro": "Hi, I'm Harini V, a Computer Science student passionate about building AI-integrated applications and exploring ideas that solve real-world problems. I believe in learning by doing, experimenting before everything makes sense, and occasionally figuring things out the hard way.",
     "highlights": [
-      "I walked into open source with 43,000+ other people and came out ranked #536 at GSSoC 2026, in the top 2%.",
-      "At the ORION AI hackathon, I built an illegal dumping hotspot predictor. Yes, I talked trash in front of judges. They gave me 1st prize.",
-      "My longest relationship? 400+ LeetCode problems. Some took minutes, some took my peace of mind. All of them taught me not to quit."
+      { "label": "Open Source", "text": "Joined 43,000+ developers in GSSoC 2026 and secured rank #536. Turns out, contributing a little can add up to quite a lot." },
+      { "label": "Hackathons", "text": "At the ORION AI Hackathon, I built an illegal dumping hotspot predictor and secured first prize. Even the messiest problems can inspire meaningful solutions." },
+      { "label": "Problem Solving", "text": "400+ LeetCode problems solved. Some took minutes, others took considerably more patience. All of them made me a better problem solver." }
+    ],
+    "outro": "Beyond academics, when I'm not busy solving problems (or creating new ones), you'll probably find me:",
+    "interests": [
+      { "label": "Music", "text": "A soundtrack for every mood and every milestone." },
+      { "label": "Journaling", "text": "A little space for thoughts that don't always make it into conversations." }
     ]
   },
   "aboutStats": [
@@ -72,6 +75,7 @@
     "degree": "B.E. Computer Science and Engineering",
     "college": "Easwari Engineering College",
     "period": "Sep 2025 – Present",
+    "year": "2nd Year · 4th Semester",
     "cgpa": "9.40"
   }
 }

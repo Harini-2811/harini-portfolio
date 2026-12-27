@@ -10,7 +10,7 @@ import { ICON_COLOR } from '../components/Icons.jsx';
 /* The job's dates as a small 3D tile: dim until the line reaches the job, then lit cream */
 function DateTile({ item, lit, className = '' }) {
   return (
-    <span className={`date-tile ${lit ? 'is-lit' : ''} ${className}`}>
+    <span className={`date-tile tile-press select-none ${lit ? 'is-lit' : ''} ${className}`}>
       <Calendar className="h-3.5 w-3.5" color={lit ? '#121212' : ICON_COLOR.calendar} aria-hidden="true" />
       <span>
         <time>{item.start}</time> – <time>{item.end}</time>

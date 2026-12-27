@@ -35,8 +35,8 @@ export default {
       },
       keyframes: {
         'ping-soft': {
-          '0%': { transform: 'scale(1)', opacity: '0.7' },
-          '80%, 100%': { transform: 'scale(2.4)', opacity: '0' },
+          '0%': { transform: 'scale(1)', opacity: '0.45' },
+          '80%, 100%': { transform: 'scale(1.8)', opacity: '0' },
         },
         shine: {
           '0%': { transform: 'translateX(-120%) skewX(-20deg)' },
@@ -47,10 +47,10 @@ export default {
         'spin-rev': { to: { transform: 'rotate(-360deg)' } },
       },
       animation: {
-        'ping-soft': 'ping-soft 1.8s cubic-bezier(0,0,0.2,1) infinite',
+        'ping-soft': 'ping-soft 2.8s cubic-bezier(0,0,0.2,1) infinite',
         caret: 'caret 1s step-end infinite',
-        orbit: 'spin 28s linear infinite',
-        'orbit-rev': 'spin-rev 28s linear infinite',
+        orbit: 'spin 50s linear infinite',
+        'orbit-rev': 'spin-rev 50s linear infinite',
         ring: 'spin 14s linear infinite',
       },
     },

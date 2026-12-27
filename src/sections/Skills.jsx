@@ -96,8 +96,8 @@ function Orbit() {
               <div className="animate-orbit-rev">
                 <motion.span
                   className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/10 bg-ink-900 shadow-[3px_3px_0_0_#121212,3px_3px_0_1px_rgba(234,219,195,0.22)]"
-                  animate={still ? undefined : { y: [0, -5, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 }}
+                  animate={still ? undefined : { y: [0, -3, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 }}
                 >
                   <Logo className="h-[22px] w-[22px]" color={color} />
                 </motion.span>
