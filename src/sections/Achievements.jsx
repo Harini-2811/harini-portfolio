@@ -33,7 +33,7 @@ function AchievementCard({ a, index, onProof }) {
               </a>
             ) : (
               <button type="button" onClick={() => onProof({ ...a, origin: ref.current })} className={proofBtn}>
-                <Eye className="h-4 w-4" color={ICON_COLOR.image} aria-hidden="true" /> View proof{a.proof.length > 1 ? ` (${a.proof.length})` : ''}
+                <Eye className="h-4 w-4" color={ICON_COLOR.image} aria-hidden="true" /> View proof
               </button>
             )}
           </div>
