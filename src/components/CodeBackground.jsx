@@ -7,8 +7,8 @@ import { useEffect, useRef } from 'react';
 */
 
 const TILE_COLOR = '#EADBC3'; // cream, same as the theme accent
-const BASE_ALPHA = 0.012; // how visible the tiles are
-const GLOW = 0.035; // how much the drifting lights brighten the tiles (kept very subtle)
+const BASE_ALPHA = 0.007; // how visible the tiles are
+const GLOW = 0.015; // how much the drifting lights brighten the tiles (kept very subtle)
 const SPEED = 0.25; // how fast the lights drift
 const RADIUS = 300; // how wide each light is, in px
 
