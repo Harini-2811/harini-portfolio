@@ -73,7 +73,7 @@ export default function Experience() {
   const listRef = useRef(null);
   const dotRefs = useRef([]);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 80%', 'end 55%'] });
-  const line = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  const line = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
   const tipTop = useTransform(line, (v) => `${Math.min(Math.max(v, 0), 1) * 100}%`);
   const tipOpacity = useTransform(line, [0.005, 0.03, 0.97, 0.995], [0, 1, 1, 0]);
 
@@ -147,7 +147,7 @@ export default function Experience() {
                     initial={{ opacity: 0, x: 24 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: '-80px 0px' }}
-                    transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.35, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
                     className="hidden pt-[1.3rem] md:col-start-3 md:row-start-1 md:ml-7 md:block"
                   >
                     <DateTile item={item} lit={lit} />

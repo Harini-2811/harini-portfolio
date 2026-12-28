@@ -136,12 +136,12 @@ export default function Skills() {
                   initial={still ? false : 'hidden'}
                   whileInView="show"
                   viewport={{ once: true, margin: '-40px 0px' }}
-                  variants={{ show: { transition: { delayChildren: 0.2 + (i % 3) * 0.06, staggerChildren: 0.04 } } }}
+                  variants={{ show: { transition: { delayChildren: 0.12 + (i % 3) * 0.04, staggerChildren: 0.03 } } }}
                 >
                   {group.skills.map((name) => (
                     <motion.li
                       key={name}
-                      variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease } } }}
+                      variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease } } }}
                       className="flex items-center gap-2 rounded-[10px] border border-white/10 bg-ink-950 py-1 pl-1 pr-3 text-sm font-medium text-white transition-colors hover:border-accent-primary/50"
                     >
                       <SkillGlyph name={name} />

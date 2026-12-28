@@ -36,7 +36,7 @@ export default function Languages() {
                     initial={{ scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: 0.35 + i * 0.08 + n * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.35, delay: 0.2 + i * 0.06 + n * 0.04, ease: [0.16, 1, 0.3, 1] }}
                   />
                 ))}
               </div>

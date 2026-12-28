@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { Code2, GraduationCap, Music, NotebookPen, Rocket, Trophy } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading.jsx';
-import CountUp from '../components/CountUp.jsx';
 import Uncover from '../components/Uncover.jsx';
 import profile from '../data/profile.json';
 import { ICON_COLOR } from '../components/Icons.jsx';
@@ -60,7 +59,7 @@ function Point({ point, look, delay = 0 }) {
       initial={still ? false : { opacity: 0, x: -10 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-40px 0px' }}
-      transition={{ duration: 0.45, delay, ease }}
+      transition={{ duration: 0.35, delay: delay * 0.6, ease }}
     >
       <IconBox icon={look.icon} color={look.color} />
       <p className="pt-1.5 text-[17px] sm:text-[18px] leading-[1.7] text-slate-300">
@@ -71,79 +70,61 @@ function Point({ point, look, delay = 0 }) {
 }
 
 export default function About() {
-  const { about, aboutStats, education } = profile;
+  const { about, education } = profile;
   return (
     <section id="about" className="relative pb-24 pt-12 sm:pb-28 sm:pt-16">
       <div className="container-page">
         <SectionHeading title="About Me" />
 
-        {/* the story line runs across the full width; the cards and the numbers start together below it */}
-        <Uncover className="mb-6 lg:mb-8">
-          <div className="tile-card px-6 py-4 sm:px-8 sm:py-[1.1rem]">
-            <StoryLine text={about.lead} />
-          </div>
-        </Uncover>
+        {/* one column of full-width cards: story line, intro with highlights, beyond academics, college */}
+        <div className="flex flex-col gap-5">
+          <Uncover>
+            <div className="tile-card px-6 py-4 sm:px-8 sm:py-[1.1rem]">
+              <StoryLine text={about.lead} />
+            </div>
+          </Uncover>
 
-        {/* two columns that start and end on the same lines: the story on the left, numbers and college on the right */}
-        <div className="grid gap-5 lg:grid-cols-[1fr_280px] lg:gap-x-8">
-          <div className="flex flex-col gap-5">
-            <Uncover delay={0.08} className="flex-1">
-              <div className="tile-card flex flex-col justify-center px-6 py-6 sm:px-8">
-                <p className="text-[17px] sm:text-[18px] leading-[1.8] text-slate-300">{about.intro}</p>
+          <Uncover delay={0.08}>
+            <div className="tile-card px-6 py-6 sm:px-8">
+              <p className="text-[17px] sm:text-[18px] leading-[1.8] text-slate-300">{about.intro}</p>
 
-                {/* short achievement points, one after another */}
-                <ul className="mt-5 grid gap-3 border-t border-white/[0.07] pt-5">
-                  {about.highlights.map((point, i) => (
-                    <Point key={point.label} point={point} look={POINT_ICONS[i]} delay={0.2 + i * 0.08} />
-                  ))}
-                </ul>
-              </div>
-            </Uncover>
+              {/* short achievement points, one after another */}
+              <ul className="mt-5 grid gap-3 border-t border-white/[0.07] pt-5">
+                {about.highlights.map((point, i) => (
+                  <Point key={point.label} point={point} look={POINT_ICONS[i]} delay={0.2 + i * 0.08} />
+                ))}
+              </ul>
+            </div>
+          </Uncover>
 
-            {/* compact card: the line, then Music and Journaling side by side */}
-            <Uncover delay={0.1}>
-              <div className="tile-card px-6 py-5 sm:px-8">
-                <p className="text-[17px] sm:text-[18px] leading-[1.7] text-slate-300">{about.outro}</p>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-6">
-                  {about.interests.map((point, i) => (
-                    <Point key={point.label} point={point} look={INTEREST_ICONS[i]} delay={0.15 + i * 0.08} />
-                  ))}
-                </ul>
-              </div>
-            </Uncover>
-          </div>
+          {/* the line, then Music and Journaling side by side */}
+          <Uncover delay={0.1}>
+            <div className="tile-card px-6 py-5 sm:px-8">
+              <p className="text-[17px] sm:text-[18px] leading-[1.7] text-slate-300">{about.outro}</p>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-6">
+                {about.interests.map((point, i) => (
+                  <Point key={point.label} point={point} look={INTEREST_ICONS[i]} delay={0.15 + i * 0.08} />
+                ))}
+              </ul>
+            </div>
+          </Uncover>
 
-          {/* right column: the number boxes share any spare height evenly, so neither column leaves a gap */}
-          <div className="flex flex-col gap-4">
-            <dl className="grid grid-cols-2 gap-5 lg:flex lg:flex-1 lg:flex-col lg:gap-4">
-              {aboutStats.map((s, i) => (
-                <Uncover key={s.label} delay={0.1 + i * 0.08} className="lg:flex-1">
-                  <div className="tile-card flex flex-col justify-center px-5 py-4 lg:py-3">
-                    <dt className="sr-only">{s.label}</dt>
-                    <dd className="font-display text-3xl text-accent-primary sm:text-4xl lg:text-[2.1rem]">
-                      <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
-                    </dd>
-                    <dd aria-hidden="true" className="mt-1 text-sm text-slate-400">
-                      {s.label}
-                    </dd>
-                  </div>
-                </Uncover>
-              ))}
-            </dl>
-
-            <Uncover delay={0.45}>
-              <div className="tile-card flex items-start gap-4 px-5 py-4">
+          {/* college: icon and details on the left, the 3D year tile on the right (below on phones) */}
+          <Uncover delay={0.12}>
+            <div className="tile-card flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+              <div className="flex min-w-0 items-center gap-4">
                 <IconBox icon={GraduationCap} color={ICON_COLOR.graduation} />
                 <div className="min-w-0">
                   <p className="font-semibold text-white">{education.college}</p>
-                  <p className="mt-0.5 text-sm text-slate-300">{education.degree}</p>
-                  <p className="mt-1 text-sm text-slate-400">{education.period}</p>
-                  {/* current year and semester, as a 3D cream tile that presses like the buttons */}
-                  <span className="date-tile is-lit tile-press mt-3 select-none">{education.year}</span>
+                  <p className="mt-0.5 text-sm text-slate-300">
+                    {education.degree} <span className="text-slate-500">·</span> <span className="text-slate-400">{education.period}</span>
+                  </p>
                 </div>
               </div>
-            </Uncover>
-          </div>
+              {/* current year and semester, as a 3D cream tile that presses like the buttons */}
+              <span className="date-tile is-lit tile-press shrink-0 self-start select-none sm:self-center">{education.year}</span>
+            </div>
+          </Uncover>
         </div>
       </div>
     </section>

@@ -20,7 +20,7 @@ export default function Uncover({ children, delay = 0, className = '', as = 'div
           hidden: { clipPath: 'inset(100% -10px -10px -10px round 16px)', y: 14 },
           show: { clipPath: 'inset(-10px -10px -10px -10px round 16px)', y: 0 },
         }}
-        transition={{ duration: 0.55, delay: delay * 0.6, ease }}
+        transition={{ duration: 0.4, delay: delay * 0.4, ease }}
       >
         {children}
       </motion.div>

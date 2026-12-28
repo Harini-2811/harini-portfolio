@@ -31,7 +31,7 @@ function ClubCard({ club, index }) {
           initial: { opacity: 0, y: 12 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, margin: '-40px 0px' },
-          transition: { duration: 0.45, delay: delay + d * 0.5, ease },
+          transition: { duration: 0.35, delay: delay + d * 0.3, ease },
         };
 
   return (
@@ -47,7 +47,7 @@ function ClubCard({ club, index }) {
                     initial: { scale: 0.6, opacity: 0 },
                     whileInView: { scale: 1, opacity: 1 },
                     viewport: { once: true, margin: '-40px 0px' },
-                    transition: { type: 'spring', stiffness: 300, damping: 18, delay: delay + 0.18 },
+                    transition: { type: 'spring', stiffness: 300, damping: 18, delay: delay + 0.1 },
                   })}
             >
               <RoleIcon className="h-7 w-7" color={color} aria-hidden="true" />
