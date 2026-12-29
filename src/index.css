@@ -198,13 +198,14 @@
   --o: 5px;
   position: relative; height: 100%;
   border-radius: 14px;
-  /* a glossy panel: a soft beige sheen from the top-left corner fading into deep charcoal */
+  /* deep warm black: a faint beige sheen at the top left, a whisper of warmth at the bottom right,
+     and a darker bottom so the card feels like a thick glossy slab */
   background:
-    radial-gradient(90% 70% at 0% 0%, rgba(234, 219, 195, 0.07), transparent 60%),
-    radial-gradient(120% 60% at 50% 0%, rgba(234, 219, 195, 0.035), transparent 70%),
-    linear-gradient(165deg, #161413 0%, #0E0D0C 55%, #0A0908 100%);
+    radial-gradient(85% 65% at 0% 0%, rgba(234, 219, 195, 0.06), transparent 60%),
+    radial-gradient(70% 55% at 100% 100%, rgba(205, 165, 120, 0.03), transparent 70%),
+    linear-gradient(160deg, #110F0D 0%, #0A0908 50%, #050404 100%);
   border: 1px solid rgba(239, 230, 214, 0.05);
-  box-shadow: inset 0 1px 0 rgba(234, 219, 195, 0.09), var(--o) var(--o) 0 0 #080706, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.22);
+  box-shadow: inset 0 1px 0 rgba(234, 219, 195, 0.08), inset 0 -30px 50px -30px rgba(0, 0, 0, 0.7), var(--o) var(--o) 0 0 #080706, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.22);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
 }
 @media (hover: hover) {

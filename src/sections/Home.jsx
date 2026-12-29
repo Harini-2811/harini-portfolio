@@ -114,7 +114,7 @@ export default function Home() {
 
             <motion.p
               {...item(0.35)}
-              className="mt-4 flex min-h-[1.75rem] items-center text-lg font-semibold tracking-[-0.02em] text-white sm:text-xl"
+              className="mt-4 flex min-h-[1.75rem] items-center whitespace-nowrap text-[min(1.125rem,4.4vw)] font-semibold tracking-[-0.02em] text-white sm:text-xl"
               aria-label={profile.roles.join(', ')}
             >
               <span aria-hidden="true">

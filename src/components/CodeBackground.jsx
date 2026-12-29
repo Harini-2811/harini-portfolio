@@ -63,13 +63,14 @@ export default function CodeBackground() {
           ].join(', '),
         }}
       />
-      {/* phones: calmer version, deep black with one soft beige glow behind the photo and a faint lift at the bottom */}
+      {/* phones: the same beige edge light, but very soft, with the middle kept deep black */}
       <div
         className="absolute inset-0 md:hidden"
         style={{
           background: [
-            'radial-gradient(75% 38% at 50% 30%, rgba(234, 219, 195, 0.07), transparent 75%)',
-            'radial-gradient(90% 30% at 50% 108%, rgba(205, 165, 120, 0.06), transparent 75%)',
+            'radial-gradient(42% 55% at -12% 68%, rgba(234, 219, 195, 0.11), rgba(205, 165, 120, 0.045) 45%, transparent 78%)',
+            'radial-gradient(42% 55% at 112% 28%, rgba(234, 219, 195, 0.1), rgba(205, 165, 120, 0.04) 45%, transparent 78%)',
+            'radial-gradient(65% 55% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 85%)',
           ].join(', '),
         }}
       />
