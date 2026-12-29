@@ -39,7 +39,7 @@ export default function Loader() {
                 aria-hidden="true"
                 className="inline-block"
                 style={{ marginRight: i === 0 ? '0.25em' : 0 }}
-                initial={{ y: '110%' }}
+                initial={{ y: '220%' }} // start well below the line so nothing peeks out
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.7, delay: 0.3 + i * 0.25, ease }}
               >
