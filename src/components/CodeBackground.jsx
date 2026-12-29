@@ -68,9 +68,11 @@ export default function CodeBackground() {
         className="absolute inset-0 md:hidden"
         style={{
           background: [
-            'radial-gradient(42% 55% at -12% 68%, rgba(234, 219, 195, 0.11), rgba(205, 165, 120, 0.045) 45%, transparent 78%)',
-            'radial-gradient(42% 55% at 112% 28%, rgba(234, 219, 195, 0.1), rgba(205, 165, 120, 0.04) 45%, transparent 78%)',
-            'radial-gradient(65% 55% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 85%)',
+            // phones: a pitch-black base with a soft beige glow breathing in from the two edges
+            'radial-gradient(38% 50% at -10% 68%, rgba(234, 219, 195, 0.12), rgba(205, 165, 120, 0.05) 45%, transparent 78%)',
+            'radial-gradient(38% 50% at 110% 26%, rgba(234, 219, 195, 0.11), rgba(205, 165, 120, 0.045) 45%, transparent 78%)',
+            'radial-gradient(60% 50% at 50% 50%, rgba(0, 0, 0, 0.6), transparent 85%)',
+            'linear-gradient(#030303, #020202)',
           ].join(', '),
         }}
       />
