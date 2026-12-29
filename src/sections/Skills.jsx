@@ -75,7 +75,7 @@ const ORBIT = ['Java', 'Python', 'JavaScript', 'C++', 'C'].map((name) => ({ name
 function Orbit() {
   const still = useReducedMotion();
   return (
-    <div aria-hidden="true" className="relative mx-auto mb-12 mr-8 hidden h-52 w-52 lg:block">
+    <div aria-hidden="true" className="relative mx-auto mb-8 mr-8 hidden h-52 w-52 lg:block">
       <div className="absolute inset-0 rounded-full border border-dashed border-accent-primary/30" />
       <div className="absolute inset-9 rounded-full border border-accent-primary/20" />
       <div className="absolute inset-0 grid place-items-center">
