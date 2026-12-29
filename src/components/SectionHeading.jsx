@@ -4,7 +4,7 @@ import Reveal from './Reveal.jsx';
 export default function SectionHeading({ title, subtitle, align = 'left' }) {
   const centered = align === 'center';
   return (
-    <Reveal className={`mb-12 max-w-2xl ${centered ? 'mx-auto text-center' : ''}`}>
+    <Reveal className={`mb-8 max-w-2xl sm:mb-10 ${centered ? 'mx-auto text-center' : ''}`}>
       <h2 className="text-5xl leading-[1] sm:text-7xl">
         <span className="title-tint">{title}</span>
       </h2>

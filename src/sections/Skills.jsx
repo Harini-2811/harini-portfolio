@@ -76,8 +76,8 @@ function Orbit() {
   const still = useReducedMotion();
   return (
     <div aria-hidden="true" className="relative mx-auto mb-12 mr-8 hidden h-52 w-52 lg:block">
-      <div className="absolute inset-0 rounded-full border border-dashed border-ink-600" />
-      <div className="absolute inset-9 rounded-full border border-ink-700" />
+      <div className="absolute inset-0 rounded-full border border-dashed border-accent-primary/30" />
+      <div className="absolute inset-9 rounded-full border border-accent-primary/20" />
       <div className="absolute inset-0 grid place-items-center">
         <span className="grid h-16 w-16 place-items-center rounded-2xl border border-ink-600 bg-ink-800 font-mono text-lg font-bold text-white ring-1 ring-ink-600">
           {'{ }'}
@@ -95,7 +95,7 @@ function Orbit() {
               {/* counter-spin keeps each logo upright; each one also bobs gently on its own beat */}
               <div className="animate-orbit-rev">
                 <motion.span
-                  className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/10 bg-ink-900 shadow-[3px_3px_0_0_#121212,3px_3px_0_1px_rgba(234,219,195,0.22)]"
+                  className="grid h-11 w-11 place-items-center rounded-[10px] border border-white/10 bg-ink-900 shadow-[3px_3px_0_0_#080706,3px_3px_0_1px_rgba(234,219,195,0.22)]"
                   animate={still ? undefined : { y: [0, -3, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 }}
                 >

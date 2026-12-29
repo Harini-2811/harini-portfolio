@@ -7,7 +7,7 @@ export default {
         // Charcoal and cream theme: near-black page, cream type, condensed display titles.
         white: '#EFE6D6', // headings and strong text: warm cream
         ink: {
-          950: '#121212', // page: charcoal black
+          950: '#080706', // page: rich near-pure black
           900: '#1B1A19', // cards, buttons, menus
           800: '#1B1A19', // same as cards, so every box matches
           700: '#252422', // hairlines

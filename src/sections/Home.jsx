@@ -23,8 +23,8 @@ function Portrait() {
       {/* faint warm glow behind the photo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-10 rounded-full opacity-60 blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, rgba(234, 219, 195, 0.16), transparent)' }}
+        className="pointer-events-none absolute -inset-16 rounded-full opacity-80 blur-3xl"
+        style={{ background: 'radial-gradient(closest-side, rgba(234, 219, 195, 0.22), rgba(205, 165, 120, 0.08) 55%, transparent)' }}
       />
 
       {/* slight depth: a dark card just behind the photo */}
@@ -103,9 +103,9 @@ export default function Home() {
   if (!ready) return <section id="home" className="min-h-[100svh]" />;
 
   return (
-    <section id="home" className="relative pb-8 pt-28 lg:pt-[5.25rem]">
+    <section id="home" className="relative pb-8 pt-24 lg:pt-[5.25rem]">
       <div className="container-page">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+        <div className="grid items-center gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           {/* text: left on desktop, under the photo on mobile */}
           <div className="order-2 lg:order-1 lg:pt-4">
             <motion.h1 {...item(0.2)} className="text-6xl leading-[0.95] tracking-[0.012em] text-accent-primary sm:text-7xl lg:text-[5.75rem]">
@@ -159,7 +159,7 @@ export default function Home() {
 
           {/* photo: right on desktop, on top on mobile */}
           <motion.div
-            className="order-1 py-6 lg:order-2 lg:self-start lg:py-0"
+            className="order-1 lg:order-2 lg:self-start"
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease }}

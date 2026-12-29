@@ -72,7 +72,7 @@ function Point({ point, look, delay = 0 }) {
 export default function About() {
   const { about, education } = profile;
   return (
-    <section id="about" className="relative pb-24 pt-12 sm:pb-28 sm:pt-16">
+    <section id="about" className="relative pb-14 pt-10 sm:pb-20 sm:pt-14">
       <div className="container-page">
         <SectionHeading title="About Me" />
 

@@ -44,7 +44,7 @@
 
 @layer components {
   .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .section-pad { @apply py-24 sm:py-28; }
+  .section-pad { @apply py-14 sm:py-20; }
 
   /* Card: quiet dark green-charcoal with a hairline edge, used everywhere */
   .glass {
@@ -158,7 +158,7 @@
   position: relative; display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 14px; border-radius: 10px;
   font-size: 13px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
-  background: #EADBC3; color: #121212;
+  background: #EADBC3; color: #080706;
   box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.7);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -170,7 +170,7 @@
 /* hovering a label slides it into its outline, like the logo */
 @media (hover: hover) { .photo-tag:hover .photo-tag-face { transform: translate(1px, 1px); } }
 /* the hand rests tilted, like a wave, and waves once after the label appears */
-.wave-hand { color: #121212; rotate: -22deg; transform-origin: 60% 90%; animation: wave-hand 1.4s ease-in-out 2.2s 1; }
+.wave-hand { color: #080706; rotate: -22deg; transform-origin: 60% 90%; animation: wave-hand 1.4s ease-in-out 2.2s 1; }
 @keyframes wave-hand { 15%, 45% { transform: rotate(9deg); } 30%, 60% { transform: rotate(-4deg); } 75%, 100% { transform: rotate(0); } }
 
 
@@ -179,7 +179,7 @@
    A thin cream outline sits offset behind each tile; on hover the tile slides into it, on click it presses in.
    The outline is two box-shadows: a page-coloured fill on top of a slightly larger cream ring. */
 .btn-tile {
-  --edge: rgba(234, 219, 195, 0.45); --page: #121212; --o: 4px;
+  --edge: rgba(234, 219, 195, 0.45); --page: #080706; --o: 4px;
   border-radius: 10px !important;
   transform: translate(0, 0);
   box-shadow: var(--o) var(--o) 0 0 var(--page), var(--o) var(--o) 0 1.5px var(--edge);
@@ -198,15 +198,27 @@
   --o: 5px;
   position: relative; height: 100%;
   border-radius: 14px;
-  background: #1B1A19;
-  border: 1px solid rgba(239, 230, 214, 0.08);
-  box-shadow: var(--o) var(--o) 0 0 #121212, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.22);
+  /* a glossy panel: a soft beige sheen from the top-left corner fading into deep charcoal */
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(234, 219, 195, 0.07), transparent 60%),
+    radial-gradient(120% 60% at 50% 0%, rgba(234, 219, 195, 0.035), transparent 70%),
+    linear-gradient(165deg, #161413 0%, #0E0D0C 55%, #0A0908 100%);
+  border: 1px solid rgba(239, 230, 214, 0.05);
+  box-shadow: inset 0 1px 0 rgba(234, 219, 195, 0.09), var(--o) var(--o) 0 0 #080706, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.22);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
 }
 @media (hover: hover) {
   .tile-card:hover { --o: 4px; transform: translate(1px, 1px); border-color: rgba(234, 219, 195, 0.18); }
 }
-.tile-card-cream { height: auto; background: #EADBC3; color: #121212; border-color: transparent; }
+/* the rim: a thin edge that catches the light, bright at the top left and fading away */
+.tile-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(150deg, rgba(234, 219, 195, 0.32), rgba(234, 219, 195, 0.06) 35%, rgba(234, 219, 195, 0.02) 65%, rgba(234, 219, 195, 0.12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.tile-card-cream::after { display: none; }
+.tile-card-cream { height: auto; background: #EADBC3; color: #080706; border-color: transparent; }
 .tile-card-still, .tile-card-still:hover { --o: 5px !important; transform: none !important; } /* the form box: stays put while typing */
 
 /* Twinkle for the Experience timeline sparkle */
@@ -217,19 +229,19 @@
   border-radius: 10px; padding: 0.45rem 0.85rem;
   background: #1B1A19; border: 1px solid rgba(239, 230, 214, 0.1);
   color: #938C81; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
-  box-shadow: var(--o) var(--o) 0 0 #121212, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.14);
+  box-shadow: var(--o) var(--o) 0 0 #080706, var(--o) var(--o) 0 1px rgba(234, 219, 195, 0.14);
   transition: color .5s, background-color .5s, border-color .5s, box-shadow .5s;
 }
 .date-tile.is-lit {
-  background: #EADBC3; color: #121212; border-color: transparent;
-  box-shadow: var(--o) var(--o) 0 0 #121212, var(--o) var(--o) 0 1.5px rgba(234, 219, 195, 0.45);
+  background: #EADBC3; color: #080706; border-color: transparent;
+  box-shadow: var(--o) var(--o) 0 0 #080706, var(--o) var(--o) 0 1.5px rgba(234, 219, 195, 0.45);
 }
 /* a date tile that presses like the buttons: slides into its outline on hover, pushes in on click */
 .date-tile.tile-press { cursor: default; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 @media (hover: hover) { .date-tile.tile-press:hover { --o: 3px; transform: translate(1px, 1px); } }
 .date-tile.tile-press:active { --o: 0px; transform: translate(4px, 4px); transition-duration: 0.08s; }
 .date-tile svg { transition: color .5s; }
-.date-tile.is-lit svg { color: #121212; }
+.date-tile.is-lit svg { color: #080706; }
 
 @keyframes shine {
   from { transform: translateX(-120%) skewX(-20deg); }
@@ -237,10 +249,16 @@
 }
 
 /* Base colour (also shows behind the loader) */
-body { background: #121212; }
+body { background: #080706; }
 
 /* The background pattern fades slightly toward the edges of the screen */
 .bg-pattern {
   -webkit-mask-image: radial-gradient(ellipse 95% 85% at 55% 30%, #000 40%, rgba(0,0,0,0.35) 100%);
   mask-image: radial-gradient(ellipse 95% 85% at 55% 30%, #000 40%, rgba(0,0,0,0.35) 100%);
+}
+
+/* Film grain for the page background (a tiny SVG noise tile) */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }

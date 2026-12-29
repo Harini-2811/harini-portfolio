@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 /*
-  Tile background for the whole site: a grid of very faint rounded tiles that stays completely still.
+  Background for the whole site: a rich warm black with soft light and grain, and a grid of very faint rounded tiles.
+  Everything stays completely still.
   No animation and no mouse, click or scroll effects. It is only redrawn when the window changes size.
 */
 
@@ -47,7 +48,24 @@ export default function CodeBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ink-950">
+      {/* rich black with beige light glowing in from the edges and the top; the centre stays deepest */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: [
+            // beige light glowing in from the left and right edges, like warm light behind the screen
+            'radial-gradient(32% 80% at -6% 62%, rgba(234, 219, 195, 0.32), rgba(205, 165, 120, 0.13) 40%, transparent 78%)',
+            'radial-gradient(32% 80% at 106% 34%, rgba(234, 219, 195, 0.28), rgba(205, 165, 120, 0.11) 40%, transparent 78%)',
+            // a soft wash of light from the top
+            'radial-gradient(55% 28% at 50% -6%, rgba(234, 219, 195, 0.1), transparent 80%)',
+            // the middle stays the deepest black, so the content sits on rich darkness
+            'radial-gradient(42% 60% at 50% 50%, rgba(0, 0, 0, 0.5), transparent 85%)',
+          ].join(', '),
+        }}
+      />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+      {/* very fine film grain so the black has texture instead of looking flat */}
+      <div className="bg-grain absolute inset-0 opacity-[0.05] mix-blend-soft-light" />
     </div>
   );
 }

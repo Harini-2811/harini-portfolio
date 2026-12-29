@@ -177,7 +177,7 @@ export default function Projects() {
               {filter === f && (
                 <motion.span
                   layoutId="filter-pill"
-                  className="absolute inset-0 -z-10 rounded-[10px] bg-accent-primary shadow-[3px_3px_0_0_#121212,3px_3px_0_1.5px_rgba(234,219,195,0.45)]"
+                  className="absolute inset-0 -z-10 rounded-[10px] bg-accent-primary shadow-[3px_3px_0_0_#080706,3px_3px_0_1.5px_rgba(234,219,195,0.45)]"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}

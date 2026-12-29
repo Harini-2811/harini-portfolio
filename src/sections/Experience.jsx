@@ -11,7 +11,7 @@ import { ICON_COLOR } from '../components/Icons.jsx';
 function DateTile({ item, lit, className = '' }) {
   return (
     <span className={`date-tile tile-press select-none ${lit ? 'is-lit' : ''} ${className}`}>
-      <Calendar className="h-3.5 w-3.5" color={lit ? '#121212' : ICON_COLOR.calendar} aria-hidden="true" />
+      <Calendar className="h-3.5 w-3.5" color={lit ? '#080706' : ICON_COLOR.calendar} aria-hidden="true" />
       <span>
         <time>{item.start}</time> – <time>{item.end}</time>
       </span>
