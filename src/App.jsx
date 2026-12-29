@@ -25,7 +25,7 @@ export default function App() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = setTimeout(() => setReady(true), reduce ? 200 : 1300);
+    const t = setTimeout(() => setReady(true), reduce ? 600 : 1800);
     return () => clearTimeout(t);
   }, []);
 

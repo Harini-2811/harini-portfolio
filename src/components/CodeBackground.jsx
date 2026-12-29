@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 
 /*
   Background for the whole site: a rich warm black with soft light and grain, and a grid of very faint rounded tiles.
-  The tiles stay completely still. On top, a few specks of beige dust drift slowly and twinkle,
-  and specks that pass close to each other are joined by a hairline, like a quiet network.
+  The tiles stay completely still. On top, a few tiny specks of beige dust drift slowly and twinkle.
+  Only dots: no lines join them.
   The dust ignores scrolling, clicks and the mouse, and stays still for people who prefer reduced motion.
 */
 
@@ -11,7 +11,6 @@ const TILE_COLOR = '#EADBC3'; // cream, same as the theme accent
 const TILE_ALPHA = 0.007; // how visible the tiles are (very subtle)
 
 const DUST_RGB = '234, 219, 195';
-const LINK_DIST = 110; // how close two specks must be before a hairline joins them
 
 function Dust() {
   const ref = useRef(null);
@@ -50,24 +49,10 @@ function Dust() {
 
     const draw = (dt) => {
       g.clearRect(0, 0, W, H);
-      const links = W >= 768; // phones: dust only, no lines, to keep it calm
       for (const p of specks) {
         p.x += p.vx * dt; p.y += p.vy * dt; p.tw += p.ts * dt;
         if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
         if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
-      }
-      if (links) {
-        g.lineWidth = 0.6;
-        for (let i = 0; i < specks.length; i++) {
-          for (let j = i + 1; j < specks.length; j++) {
-            const a = specks[i], b = specks[j];
-            const dx = a.x - b.x, dy = a.y - b.y, dist = Math.hypot(dx, dy);
-            if (dist < LINK_DIST) {
-              g.strokeStyle = `rgba(${DUST_RGB}, ${0.07 * (1 - dist / LINK_DIST)})`;
-              g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-            }
-          }
-        }
       }
       for (const p of specks) {
         const alpha = p.a * (0.55 + 0.45 * Math.sin(p.tw));
@@ -150,11 +135,10 @@ export default function CodeBackground() {
         className="absolute inset-0 md:hidden"
         style={{
           background: [
-            // phones: the laptop's warm black, lit from above like a soft spotlight, with a hint of warmth at the
-            // bottom and gently darker corners. Side glows look like smudges on a narrow screen, so there are none.
-            'radial-gradient(140% 55% at 50% -6%, rgba(234, 219, 195, 0.22), rgba(205, 165, 120, 0.08) 45%, transparent 78%)',
-            'radial-gradient(120% 32% at 50% 108%, rgba(205, 165, 120, 0.1), transparent 70%)',
-            'radial-gradient(150% 100% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.45))',
+            // phones: pitch black, lit only from the top like a soft spotlight that fades out by the middle of the
+            // screen. No glow at the bottom or sides (side glows look like smudges on a narrow screen).
+            'radial-gradient(140% 42% at 50% -6%, rgba(234, 219, 195, 0.22), rgba(205, 165, 120, 0.07) 45%, transparent 80%)',
+            'linear-gradient(#030303, #020202)',
           ].join(', '),
         }}
       />

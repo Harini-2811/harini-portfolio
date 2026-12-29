@@ -192,6 +192,10 @@
   .btn-tile:hover svg { transform: scale(1.05); }
 }
 .btn-tile:active { --o: 0px; transform: translate(4px, 4px) !important; transition-duration: 0.08s !important; }
+/* a smaller tile (the phone menu buttons): same size and outline offset as the HV logo */
+.btn-tile.tile-sm { --o: 3px; border-radius: 8px !important; }
+@media (hover: hover) { .btn-tile.tile-sm:hover { --o: 2px; } }
+.btn-tile.tile-sm:active { --o: 0px; transform: translate(3px, 3px) !important; }
 
 /* About cards: quiet dark tiles with the same offset outline as the logo and buttons.
    On hover a card slides gently into its outline. */

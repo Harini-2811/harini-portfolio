@@ -88,13 +88,13 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="btn-tile mr-1 grid h-10 w-10 place-items-center border border-white/15 bg-ink-900/80 text-slate-200 lg:hidden"
-            style={{ '--edge': 'rgba(255, 255, 255, 0.16)' }} /* 3D edge in neutral grey, not beige */
+            className="btn-tile tile-sm mr-1 grid h-9 w-9 place-items-center border border-white/15 bg-ink-900/80 text-slate-200 lg:hidden"
+            style={{ '--edge': 'rgba(255, 255, 255, 0.16)' }} /* grey 3D edge, not beige */
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-[18px] w-[18px]" />
           </button>
         </div>
       </nav>
@@ -120,13 +120,13 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                className="btn-tile mb-6 mr-1 grid h-10 w-10 place-items-center self-end border border-white/15 bg-ink-950/80 text-slate-200"
-            style={{ '--edge': 'rgba(255, 255, 255, 0.16)' }} /* 3D edge in neutral grey, not beige */
+                className="btn-tile tile-sm mb-6 mr-1 grid h-9 w-9 place-items-center self-end border border-white/15 bg-ink-950/80 text-slate-200"
+            style={{ '--edge': 'rgba(255, 255, 255, 0.16)' }} /* grey 3D edge, not beige */
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
                 autoFocus
               >
-                <X className="h-5 w-5" />
+                <X className="h-[18px] w-[18px]" />
               </button>
               <ul className="space-y-1">
                 {LINKS.map(([id, name], i) => (
