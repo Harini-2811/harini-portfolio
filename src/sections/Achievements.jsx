@@ -13,7 +13,7 @@ function AchievementCard({ a, index, onProof }) {
   const ref = useRef(null);
   const proofBtn = 'btn-tile inline-flex items-center gap-2 border border-white/15 bg-ink-950 px-3.5 py-2 text-sm font-semibold text-accent-primary';
   return (
-    <Uncover as="li" delay={index * 0.12} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+    <Uncover as="li" delay={index * 0.12} className="w-full">
       <article ref={ref} className="tile-card flex flex-col px-6 py-6">
         <div className="flex items-start justify-between gap-4">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-white/10 bg-ink-950">
@@ -50,7 +50,8 @@ export default function Achievements() {
     <section id="achievements" className="section-pad relative">
       <div className="container-page">
         <SectionHeading title="Achievements" />
-        <ul className="flex flex-wrap justify-center gap-6">
+        {/* every card the same size (phones: natural height, one per row); a short last row starts at the left */}
+        <ul className="grid gap-6 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3">
           {achievements.map((a, i) => (
             <AchievementCard key={a.id} a={a} index={i} onProof={setViewing} />
           ))}

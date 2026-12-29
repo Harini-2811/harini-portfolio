@@ -26,7 +26,7 @@
       "value": 536,
       "prefix": "#"
     },
-    "text": "Open Source Contributor, Rank 536 (Top 2%) among 43,000+ participants. Actively contributed to full stack projects.",
+    "text": "Open Source Contributor, Rank 536 (Top 2%) among 43,000+ participants. Actively contributed to full stack projects. Earned the GSSoC 2026 Power Contributor badge.",
     "proof": [
       {
         "type": "image",
@@ -49,7 +49,7 @@
       "value": 15,
       "prefix": "Top "
     },
-    "text": "Top 15 Team. Selected among the 15 best teams and chosen for the incubation program.",
+    "text": "Top 15 Team. Selected among the 15 best teams and chosen for the incubation program. Received a certificate of achievement along with incubation support to take the idea further.",
     "proof": [
       {
         "type": "image",
@@ -67,12 +67,30 @@
       "value": 3,
       "suffix": "rd"
     },
-    "text": "3rd Prize. Won third place in a coding and interview competition assessing technical and behavioural skills.",
+    "text": "3rd Prize. Won third place in a coding and interview competition assessing technical and behavioural skills. The competition tested both problem solving and communication.",
     "proof": [
       {
         "type": "image",
         "src": "/images/proofs/code-clash.webp",
         "caption": "Code Clash (Prep2Placements) prize presentation"
+      }
+    ]
+  },
+  {
+    "id": "homingo",
+    "title": "Homingo Hackathon (Edition 01)",
+    "icon": "brain",
+    "accent": "secondary",
+    "stat": {
+      "value": 172,
+      "prefix": "Top "
+    },
+    "text": "Shortlisted Project. Out of 6,000+ participants, our project was among the top 172 shortlisted projects and received a free .xyz domain. Our team of four built AutoSRE: AI-Powered On-Call Engineer.",
+    "proof": [
+      {
+        "type": "image",
+        "src": "/images/proofs/homingo-certificate.jpg",
+        "caption": "Homingo Hackathon Edition 01 certificate of merit: shortlisted project"
       }
     ]
   },
@@ -85,7 +103,7 @@
       "value": 188,
       "prefix": "Top "
     },
-    "text": "Finalist, Top 188 of 1,832 teams advanced to the final round.",
+    "text": "Finalist, Top 188 of 1,832 teams advanced to the final round. Our team competed through the earlier rounds to reach the finals. The hackathon pushed us to think quickly, divide the work and turn an idea into a working solution against the clock.",
     "proof": [
       {
         "type": "image",
@@ -103,7 +121,7 @@
       "value": 400,
       "suffix": "+"
     },
-    "text": "400+ problems solved with active participation in weekly contests.",
+    "text": "400+ problems solved with active participation in weekly contests. Solving problems regularly keeps my DSA sharp, and weekly contests keep me consistent. Every problem helps me think through edge cases, optimise my approach and write cleaner code.",
     "proof": [
       {
         "type": "link",
