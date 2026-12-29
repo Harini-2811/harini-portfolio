@@ -36,12 +36,12 @@ function Portrait() {
       <div className="relative">
         {/* uncovered from the bottom up on load */}
         <motion.div
-          className="photo-frame relative rounded-[1.5rem] p-[1.5px]"
+          className="photo-frame relative rounded-[1.5rem] p-[3px]"
           initial={{ clipPath: 'inset(100% 0% 0% 0% round 24px)' }}
           animate={{ clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
           transition={{ duration: 1.5, delay: 0.25, ease }}
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-ink-900">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(1.5rem-3px)] bg-ink-900">
             <motion.img
               src="/images/harini-portrait-v8.webp"
               alt="Portrait of Harini V in a black blazer"

@@ -132,18 +132,16 @@ export default function CodeBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ink-950">
-      {/* rich black with beige light glowing in from the edges and the top; the centre stays deepest */}
+      {/* laptop: warm black with soft light from the top */}
       <div
         className="absolute inset-0 hidden md:block"
         style={{
           background: [
-            // beige light glowing in from the left and right edges, like warm light behind the screen
-            'radial-gradient(32% 80% at -6% 62%, rgba(234, 219, 195, 0.32), rgba(205, 165, 120, 0.13) 40%, transparent 78%)',
-            'radial-gradient(32% 80% at 106% 34%, rgba(234, 219, 195, 0.28), rgba(205, 165, 120, 0.11) 40%, transparent 78%)',
-            // a soft wash of light from the top
-            'radial-gradient(55% 28% at 50% -6%, rgba(234, 219, 195, 0.1), transparent 80%)',
-            // the middle stays the deepest black, so the content sits on rich darkness
-            'radial-gradient(42% 60% at 50% 50%, rgba(0, 0, 0, 0.5), transparent 85%)',
+            // laptop: like the phone, a soft beige light falling from the top centre, a hint of warmth along the
+            // bottom, and gently darker corners so the content sits on rich, framed darkness
+            'radial-gradient(62% 62% at 50% -14%, rgba(234, 219, 195, 0.3), rgba(205, 165, 120, 0.11) 45%, transparent 78%)',
+            'radial-gradient(70% 30% at 50% 112%, rgba(205, 165, 120, 0.12), transparent 70%)',
+            'radial-gradient(120% 100% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.5))',
           ].join(', '),
         }}
       />

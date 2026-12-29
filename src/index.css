@@ -147,9 +147,10 @@
 @keyframes frame-sway-back { 50% { transform: rotate(-4deg); } }
 
 /* Home photo frame: a still, thin cream border */
+/* the photo's border: solid beige like the labels and buttons, with a soft sheen so it looks polished */
 .photo-frame {
-  background: rgba(234, 219, 195, 0.22);
-  box-shadow: 0 0 40px -14px rgba(234, 219, 195, 0.3);
+  background: linear-gradient(150deg, #F3E8D6 0%, #EADBC3 35%, #CDB592 70%, #EADBC3 100%);
+  box-shadow: 0 0 40px -12px rgba(234, 219, 195, 0.35);
 }
 
 /* Labels hanging off the home photo: a cream tile with a thin offset outline behind, like the HV logo */
