@@ -88,7 +88,8 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-lg border border-ink-600 text-slate-200 lg:hidden"
+            className="btn-tile mr-1 grid h-10 w-10 place-items-center border border-white/15 bg-ink-900/80 text-slate-200 lg:hidden"
+            style={{ '--edge': 'rgba(255, 255, 255, 0.16)' }} /* 3D edge in neutral grey, not beige */
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
@@ -119,7 +120,8 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                className="mb-6 grid h-10 w-10 place-items-center self-end rounded-lg border border-ink-600 text-slate-200"
+                className="btn-tile mb-6 mr-1 grid h-10 w-10 place-items-center self-end border border-white/15 bg-ink-950/80 text-slate-200"
+            style={{ '--edge': 'rgba(255, 255, 255, 0.16)' }} /* 3D edge in neutral grey, not beige */
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
                 autoFocus
