@@ -25,7 +25,7 @@ export default function CodeBackground() {
       g.setTransform(d, 0, 0, d, 0, 0);
       g.clearRect(0, 0, W, H);
       g.fillStyle = TILE_COLOR;
-      g.globalAlpha = TILE_ALPHA;
+      g.globalAlpha = W < 768 ? TILE_ALPHA * 0.45 : TILE_ALPHA; // phones: tiles almost invisible, so they never distract
       const S = W < 700 ? 46 : 58;
       for (let j = 0, y = 0; y < H; j++, y += S) {
         for (let i = 0, x = 0; x < W; i++, x += S) {
@@ -50,7 +50,7 @@ export default function CodeBackground() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ink-950">
       {/* rich black with beige light glowing in from the edges and the top; the centre stays deepest */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 hidden md:block"
         style={{
           background: [
             // beige light glowing in from the left and right edges, like warm light behind the screen
@@ -63,9 +63,19 @@ export default function CodeBackground() {
           ].join(', '),
         }}
       />
+      {/* phones: calmer version, deep black with one soft beige glow behind the photo and a faint lift at the bottom */}
+      <div
+        className="absolute inset-0 md:hidden"
+        style={{
+          background: [
+            'radial-gradient(75% 38% at 50% 30%, rgba(234, 219, 195, 0.07), transparent 75%)',
+            'radial-gradient(90% 30% at 50% 108%, rgba(205, 165, 120, 0.06), transparent 75%)',
+          ].join(', '),
+        }}
+      />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       {/* very fine film grain so the black has texture instead of looking flat */}
-      <div className="bg-grain absolute inset-0 opacity-[0.05] mix-blend-soft-light" />
+      <div className="bg-grain absolute inset-0 opacity-[0.025] mix-blend-soft-light md:opacity-[0.05]" />
     </div>
   );
 }
