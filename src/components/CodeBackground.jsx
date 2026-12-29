@@ -124,7 +124,7 @@ export default function CodeBackground() {
           background: [
             // laptop: like the phone, a soft beige light falling from the top centre, a hint of warmth along the
             // bottom, and gently darker corners so the content sits on rich, framed darkness
-            'radial-gradient(64% 64% at 50% -14%, rgba(234, 219, 195, 0.34), rgba(205, 165, 120, 0.125) 45%, transparent 78%)',
+            'radial-gradient(66% 66% at 50% -14%, rgba(234, 219, 195, 0.38), rgba(205, 165, 120, 0.14) 45%, transparent 78%)',
             'radial-gradient(70% 30% at 50% 112%, rgba(205, 165, 120, 0.12), transparent 70%)',
             'radial-gradient(120% 100% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.5))',
           ].join(', '),
