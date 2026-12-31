@@ -22,13 +22,13 @@ export default function Loader() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 md:hidden"
-        style={{ background: 'radial-gradient(70% 45% at 50% -10%, rgba(234, 219, 195, 0.14), transparent 75%)' }}
+        style={{ background: 'radial-gradient(70% 45% at 50% -10%, rgba(240, 204, 158, 0.14), transparent 75%)' }}
       />
       {/* laptop: the same light from the top, shaped for a wide screen and softer than on the site itself */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden md:block"
-        style={{ background: 'radial-gradient(64% 62% at 50% -12%, rgba(234, 219, 195, 0.27), rgba(205, 165, 120, 0.1) 45%, transparent 78%)' }}
+        style={{ background: 'radial-gradient(64% 62% at 50% -12%, rgba(240, 204, 158, 0.27), rgba(214, 156, 98, 0.1) 45%, transparent 78%)' }}
       />
 
       <div className="relative px-6">
