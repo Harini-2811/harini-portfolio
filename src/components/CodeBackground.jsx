@@ -125,6 +125,8 @@ export default function CodeBackground() {
             // laptop: like the phone, a soft beige light falling from the top centre, a hint of warmth along the
             // bottom, and gently darker corners so the content sits on rich, framed darkness
             'radial-gradient(66% 66% at 50% -14%, rgba(234, 219, 195, 0.42), rgba(205, 165, 120, 0.155) 45%, transparent 78%)',
+            // a very faint extension of the same light, reaching down to the middle of the screen
+            'radial-gradient(80% 75% at 50% 0%, rgba(234, 219, 195, 0.07), rgba(205, 165, 120, 0.03) 55%, transparent 85%)',
             'radial-gradient(70% 30% at 50% 112%, rgba(205, 165, 120, 0.12), transparent 70%)',
             'radial-gradient(120% 100% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.5))',
           ].join(', '),
@@ -138,6 +140,8 @@ export default function CodeBackground() {
             // phones: pitch black, lit only from the top like a soft spotlight that fades out by the middle of the
             // screen. No glow at the bottom or sides (side glows look like smudges on a narrow screen).
             'radial-gradient(140% 42% at 50% -6%, rgba(234, 219, 195, 0.25), rgba(205, 165, 120, 0.08) 45%, transparent 80%)',
+            // a very faint extension of the same light, reaching down to the middle of the screen
+            'radial-gradient(150% 62% at 50% 0%, rgba(234, 219, 195, 0.07), rgba(205, 165, 120, 0.03) 55%, transparent 85%)',
             'linear-gradient(#030303, #020202)',
           ].join(', '),
         }}
