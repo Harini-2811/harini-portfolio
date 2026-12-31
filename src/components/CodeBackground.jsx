@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 
 /*
   Background for the whole site: a rich warm black with soft light and grain, and a grid of very faint rounded tiles.
-  The tiles stay completely still. On top, a few tiny specks of beige dust drift slowly and twinkle.
-  Only dots: no lines join them.
+  The tiles stay completely still. On top, tiny specks of peach-gold dust float slowly upwards with a very faint golden
+  halo, and now and then one gently brightens. Only dots: no lines, no star shapes.
   The dust ignores scrolling, clicks and the mouse, and stays still for people who prefer reduced motion.
 */
 
@@ -11,7 +11,6 @@ const TILE_COLOR = '#EADBC3'; // cream, same as the theme accent
 const TILE_ALPHA = 0.007; // how visible the tiles are (very subtle)
 
 const DUST_RGB = '242, 200, 150'; // soft peach-gold, matching the warm light from the top
-
 function Dust() {
   const ref = useRef(null);
 
@@ -21,15 +20,31 @@ function Dust() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = 0, H = 0, lastW = -1, specks = [], frame = 0, last = 0;
 
+    // soft round halo, drawn once and reused for every speck
+    const halo = document.createElement('canvas');
+    halo.width = halo.height = 64;
+    const hg = halo.getContext('2d');
+    const grad = hg.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, `rgba(${DUST_RGB}, 0.55)`);
+    grad.addColorStop(0.35, `rgba(${DUST_RGB}, 0.14)`);
+    grad.addColorStop(1, `rgba(${DUST_RGB}, 0)`);
+    hg.fillStyle = grad;
+    hg.fillRect(0, 0, 64, 64);
+
+    const nextGlint = () => 4 + Math.random() * 14; // seconds until this speck sparkles again
+
     const make = () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      r: 0.5 + Math.random() * 1.1, // tiny: half a pixel to 1.6px
-      vx: (Math.random() - 0.5) * 9, // a few pixels a second, in any direction
-      vy: (Math.random() - 0.5) * 9,
-      a: 0.12 + Math.random() * 0.28, // brightness
+      r: 0.5 + Math.random() * 1, // tiny core: half a pixel to 1.5px
+      vx: (Math.random() - 0.5) * 6, // drifts slowly sideways...
+      vy: -(2 + Math.random() * 5), // ...and gently upwards, like gold dust in warm air
+      a: 0.15 + Math.random() * 0.3, // brightness
       tw: Math.random() * Math.PI * 2, // twinkle phase
       ts: 0.4 + Math.random() * 0.8, // twinkle speed
+      wait: Math.random() * 12, // countdown to the next sparkle
+      g: 0, // sparkle progress (0 = not sparkling)
+      gl: 5 + Math.random() * 5, // sparkle ray length
     });
 
     const size = () => {
@@ -42,23 +57,31 @@ function Dust() {
       // re-scatter only when the width changes, so a phone's address bar hiding doesn't make the dust jump
       if (W !== lastW) {
         lastW = W;
-        const count = Math.round(Math.min(W < 768 ? 26 : 70, (W * H) / (W < 768 ? 14000 : 20000)));
+        const count = Math.round(Math.min(W < 768 ? 34 : 90, (W * H) / (W < 768 ? 11000 : 15500)));
         specks = Array.from({ length: count }, make);
       }
     };
 
     const draw = (dt) => {
       g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = 'lighter'; // light adds up, so the sparkles glow instead of looking painted on
       for (const p of specks) {
         p.x += p.vx * dt; p.y += p.vy * dt; p.tw += p.ts * dt;
-        if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
-        if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
-      }
-      for (const p of specks) {
+        if (p.x < -12) p.x = W + 12; else if (p.x > W + 12) p.x = -12;
+        if (p.y < -12) p.y = H + 12; else if (p.y > H + 12) p.y = -12;
+        if (p.g > 0) { p.g += dt / 1.4; if (p.g >= 1) { p.g = 0; p.wait = nextGlint(); } }
+        else if ((p.wait -= dt) <= 0) p.g = 0.0001;
+
         const alpha = p.a * (0.55 + 0.45 * Math.sin(p.tw));
-        g.fillStyle = `rgba(${DUST_RGB}, ${alpha})`;
+        const s = p.g > 0 ? Math.sin(p.g * Math.PI) : 0; // a gentle shine that rises and fades smoothly
+        const hr = p.r * 3.5 + s * 1.5; // a faint golden halo, only a few pixels wide
+        g.globalAlpha = Math.min(1, (alpha + s * 0.25) * 0.5);
+        g.drawImage(halo, p.x - hr, p.y - hr, hr * 2, hr * 2);
+        g.globalAlpha = 1;
+        g.fillStyle = `rgba(${DUST_RGB}, ${Math.min(1, alpha * 1.3 + s * 0.2)})`;
         g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill();
       }
+      g.globalCompositeOperation = 'source-over';
     };
 
     const tick = (t) => {
